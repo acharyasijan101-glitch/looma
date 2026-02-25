@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LoomaBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4385113879e32899bceb0d382238cd260376a096")]
 [assembly: System.Reflection.AssemblyProductAttribute("LoomaBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LoomaBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

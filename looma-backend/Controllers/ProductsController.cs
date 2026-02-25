@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LoomaBackend.Data;
 using LoomaBackend.Models;
+using LoomaBackend.DTOs;
 
 namespace LoomaBackend.Controllers
 {
@@ -11,10 +12,12 @@ namespace LoomaBackend.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly ILogger<ProductsController> _logger;
 
-        public ProductsController(ApplicationDbContext context)
+        public ProductsController(ApplicationDbContext context, ILogger<ProductsController> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -87,40 +90,85 @@ namespace LoomaBackend.Controllers
 
         [Authorize]
         [HttpPost]
-        public async Task<ActionResult<Product>> CreateProduct(Product product)
+        public async Task<ActionResult<Product>> CreateProduct([FromBody] CreateProductDTO dto)
         {
-            _context.Products.Add(product);
-            await _context.SaveChangesAsync();
+            try
+            {
+                _logger.LogInformation("Creating product with data: {@DTO}", dto);
 
-            return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
+                // Validate artisan exists
+                var artisan = await _context.Artisans.FindAsync(dto.ArtisanId);
+                if (artisan == null)
+                {
+                    _logger.LogWarning("Artisan not found with ID: {ArtisanId}", dto.ArtisanId);
+                    return BadRequest(new { message = "Artisan not found" });
+                }
+
+                // Create product entity
+                var product = new Product
+                {
+                    Name = dto.Name,
+                    Description = dto.Description,
+                    Price = dto.Price,
+                    Category = dto.Category,
+                    Region = dto.Region,
+                    ArtisanId = dto.ArtisanId,
+                    StockQuantity = dto.StockQuantity,
+                    InStock = dto.InStock,
+                    Featured = false,
+                    CreatedAt = DateTime.UtcNow
+                };
+
+                _context.Products.Add(product);
+                await _context.SaveChangesAsync();
+
+                _logger.LogInformation("Product created successfully with ID: {ProductId}", product.Id);
+
+                // Load the artisan for the response
+                await _context.Entry(product).Reference(p => p.Artisan).LoadAsync();
+
+                return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating product");
+                return StatusCode(500, new { message = "An error occurred while creating the product", error = ex.Message });
+            }
         }
 
         [Authorize]
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateProduct(int id, Product product)
+        public async Task<IActionResult> UpdateProduct(int id, [FromBody] UpdateProductDTO dto)
         {
-            if (id != product.Id)
-            {
-                return BadRequest(new { message = "ID mismatch" });
-            }
-
-            product.UpdatedAt = DateTime.UtcNow;
-            _context.Entry(product).State = EntityState.Modified;
-
             try
             {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!await ProductExists(id))
+                var product = await _context.Products.FindAsync(id);
+                if (product == null)
                 {
                     return NotFound(new { message = "Product not found" });
                 }
-                throw;
-            }
 
-            return NoContent();
+                // Update only provided fields
+                if (dto.Name != null) product.Name = dto.Name;
+                if (dto.Description != null) product.Description = dto.Description;
+                if (dto.Price.HasValue) product.Price = dto.Price.Value;
+                if (dto.Category != null) product.Category = dto.Category;
+                if (dto.Region != null) product.Region = dto.Region;
+                if (dto.StockQuantity.HasValue) product.StockQuantity = dto.StockQuantity.Value;
+                if (dto.InStock.HasValue) product.InStock = dto.InStock.Value;
+                if (dto.Featured.HasValue) product.Featured = dto.Featured.Value;
+
+                product.UpdatedAt = DateTime.UtcNow;
+
+                await _context.SaveChangesAsync();
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating product {ProductId}", id);
+                return StatusCode(500, new { message = "An error occurred while updating the product" });
+            }
         }
 
         [Authorize]

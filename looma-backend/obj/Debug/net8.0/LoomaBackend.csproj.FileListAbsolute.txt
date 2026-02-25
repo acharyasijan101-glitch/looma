@@ -144,3 +144,4 @@ C:\looma working project\looma-backend\obj\Debug\net8.0\refint\LoomaBackend.dll
 C:\looma working project\looma-backend\obj\Debug\net8.0\LoomaBackend.pdb
 C:\looma working project\looma-backend\obj\Debug\net8.0\LoomaBackend.genruntimeconfig.cache
 C:\looma working project\looma-backend\obj\Debug\net8.0\ref\LoomaBackend.dll
+C:\looma working project\looma-backend\obj\Debug\net8.0\LoomaBackend.sourcelink.json
