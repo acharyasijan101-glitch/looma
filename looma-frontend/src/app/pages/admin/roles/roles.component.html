@@ -1,0 +1,161 @@
+<div class="min-h-screen bg-background-light dark:bg-background-dark p-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900 dark:text-slate-100">Roles & Permissions</h1>
+        <p class="text-slate-500 dark:text-slate-400 mt-2">Manage user roles and their permissions</p>
+      </div>
+      <button (click)="openCreateModal()" 
+              class="px-6 py-3 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-colors flex items-center gap-2">
+        <span class="material-symbols-outlined">add</span>
+        Create Role
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading && roles.length === 0" class="text-center py-12">
+      <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      <p class="mt-4 text-slate-500">Loading roles...</p>
+    </div>
+
+    <!-- Roles Grid -->
+    <div *ngIf="!loading || roles.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let role of roles" 
+           class="bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 p-6 hover:shadow-lg transition-shadow">
+        <!-- Role Header -->
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100">{{ role.name }}</h3>
+              <span *ngIf="role.isSystemRole" 
+                    class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold rounded">
+                SYSTEM
+              </span>
+            </div>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{{ role.description }}</p>
+          </div>
+        </div>
+
+        <!-- Role Info -->
+        <div class="space-y-3 mb-4">
+          <div class="flex items-center gap-2 text-sm">
+            <span class="material-symbols-outlined text-primary text-lg">category</span>
+            <span class="text-slate-600 dark:text-slate-300">{{ role.userType }}</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm">
+            <span class="material-symbols-outlined text-primary text-lg">shield</span>
+            <span class="text-slate-600 dark:text-slate-300">{{ role.permissionCount }} permissions</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-2 pt-4 border-t border-slate-200 dark:border-zinc-800">
+          <button (click)="openEditModal(role)" 
+                  class="flex-1 px-4 py-2 bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-slate-100 rounded-lg font-medium hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-sm">edit</span>
+            Edit
+          </button>
+          <button *ngIf="!role.isSystemRole" 
+                  (click)="deleteRole(role)" 
+                  class="px-4 py-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg font-medium hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
+            <span class="material-symbols-outlined text-sm">delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && roles.length === 0" class="text-center py-12">
+      <span class="material-symbols-outlined text-6xl text-slate-300 dark:text-zinc-700">shield</span>
+      <p class="mt-4 text-slate-500">No roles found</p>
+    </div>
+  </div>
+
+  <!-- Create/Edit Modal -->
+  <div *ngIf="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">
+          {{ isEditing ? 'Edit Role' : 'Create New Role' }}
+        </h2>
+        <button (click)="closeModal()" class="p-2 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto p-6">
+        <div class="space-y-6">
+          <!-- Basic Info -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">Role Name</label>
+              <input [(ngModel)]="currentRole.name" 
+                     type="text" 
+                     placeholder="e.g., Content Manager"
+                     class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">User Type</label>
+              <select [(ngModel)]="currentRole.userType" 
+                      class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:ring-2 focus:ring-primary focus:border-transparent">
+                <option *ngFor="let type of userTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Description</label>
+            <textarea [(ngModel)]="currentRole.description" 
+                      rows="3" 
+                      placeholder="Describe what this role can do..."
+                      class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+          </div>
+
+          <!-- Permissions -->
+          <div>
+            <h3 class="text-lg font-bold mb-4">Permissions</h3>
+            <div class="space-y-4">
+              <div *ngFor="let group of groupedPermissions" class="border border-slate-200 dark:border-zinc-800 rounded-lg p-4">
+                <h4 class="font-bold text-primary mb-3">{{ group.category }}</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  <label *ngFor="let permission of group.permissions" 
+                         class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-800 cursor-pointer transition-colors">
+                    <input type="checkbox" 
+                           [checked]="isPermissionSelected(permission.id)"
+                           (change)="togglePermission(permission.id)"
+                           class="mt-1 h-4 w-4 text-primary border-slate-300 rounded focus:ring-primary">
+                    <div class="flex-1">
+                      <div class="font-medium text-sm">{{ permission.name }}</div>
+                      <div class="text-xs text-slate-500">{{ permission.description }}</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="error" class="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400">
+            {{ error }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-end gap-3">
+        <button (click)="closeModal()" 
+                class="px-6 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg font-medium transition-colors">
+          Cancel
+        </button>
+        <button (click)="saveRole()" 
+                [disabled]="loading"
+                class="px-6 py-2 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-colors disabled:opacity-50">
+          {{ loading ? 'Saving...' : (isEditing ? 'Update Role' : 'Create Role') }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

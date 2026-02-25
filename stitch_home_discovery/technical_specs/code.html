@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Technical Specs - Artisan Upload</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center p-4 justify-between max-w-2xl mx-auto">
+<button class="text-slate-900 dark:text-slate-100 flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Technical Specs</h1>
+</div>
+<!-- Progress Indicator -->
+<div class="max-w-2xl mx-auto px-4 pb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-medium text-primary uppercase tracking-wider">Step 3 of 3</span>
+<span class="text-sm font-normal text-slate-500">Finalizing product</span>
+</div>
+<div class="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 100%;"></div>
+</div>
+</div>
+</header>
+<main class="max-w-2xl mx-auto p-4 pb-32 space-y-8">
+<!-- Dimensions Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<h2 class="text-xl font-bold">Dimensions</h2>
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-help">info</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Length</label>
+<div class="relative">
+<input class="w-full h-14 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all px-4 pr-12 outline-none" placeholder="0.0" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">cm</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Width</label>
+<div class="relative">
+<input class="w-full h-14 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all px-4 pr-12 outline-none" placeholder="0.0" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">cm</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Height</label>
+<div class="relative">
+<input class="w-full h-14 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all px-4 pr-12 outline-none" placeholder="0.0" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">cm</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Unit System</label>
+<select class="w-full h-14 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all px-4 outline-none appearance-none">
+<option value="metric">Metric (cm/kg)</option>
+<option value="imperial">Imperial (in/lb)</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Materials Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<h2 class="text-xl font-bold">Materials</h2>
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-help">inventory_2</span>
+</div>
+<div class="space-y-4">
+<div class="relative">
+<input class="w-full h-14 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all px-4 outline-none" placeholder="Add material (e.g. Oak, Silk, Recycled Glass)" type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 bg-primary/10 text-primary p-2 rounded-lg hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+                        Solid Walnut Wood
+                        <button class="material-symbols-outlined text-sm leading-none">close</button>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+                        Organic Cotton Canvas
+                        <button class="material-symbols-outlined text-sm leading-none">close</button>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+                        Natural Beeswax Finish
+                        <button class="material-symbols-outlined text-sm leading-none">close</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Care Instructions Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<h2 class="text-xl font-bold">Care Instructions</h2>
+<span class="material-symbols-outlined text-slate-400 text-lg">clean_hands</span>
+</div>
+<div class="flex flex-col gap-2">
+<p class="text-sm text-slate-500 mb-2 italic">Provide clear instructions to help buyers preserve the artisan quality of your product.</p>
+<textarea class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all p-4 outline-none resize-none" placeholder="e.g., Hand wash with mild soap and lukewarm water only. Avoid direct exposure to sunlight for extended periods to prevent wood warping." rows="5"></textarea>
+</div>
+</section>
+<!-- Final Review Card Preview -->
+<section class="bg-primary/5 rounded-xl p-6 border border-primary/10">
+<h3 class="font-bold text-lg mb-2">Final Review</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 mb-4">You're almost there! Once you publish, your product will be live for artisans worldwide to discover. You can still edit these details later from your dashboard.</p>
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-lg bg-slate-200 overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Handcrafted artisan ceramic bowl on table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHpjIjojzWiklhNS7xCOLVSPMSrHPYCNezXeAlhIBWZbv358wAp1wGejGnbOevC2yPglK0udhdDrhAeBOAQvL7Ew8LNXJs5aBTzoPvzvyn0Ne94QuhTwycj6PPahtXmLEmQqtjaKWL-w1OOqNlrHMuQRGIbieU1ffTLAuTA5uM5enGn8FEWSF8c6ElhAhtW2Gl0NJKdAlErn6It7jZY6xPmhiP2aWd2EmAl16bMmtcReU91YY0L3At5qu9t15pbI8bgYhEmHnXdrw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold">Hand-thrown Ceramic Bowl</span>
+<span class="text-sm text-slate-500">Stock: 12 units • $45.00</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Footer Action -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 p-4 pb-8 z-50">
+<div class="max-w-2xl mx-auto flex gap-4">
+<button class="flex-1 h-14 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+                Save Draft
+            </button>
+<button class="flex-[2] h-14 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+                Review &amp; Publish
+                <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,156 @@
+<header class="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+  <!-- Impersonation Banner -->
+  <div *ngIf="isImpersonating" class="bg-amber-500 text-white px-6 py-2 text-center text-sm font-bold">
+    <span class="material-symbols-outlined text-sm align-middle mr-2">swap_horiz</span>
+    You are impersonating {{ currentUser?.firstName }} {{ currentUser?.lastName }}
+    <button routerLink="/admin/stop-impersonate" class="ml-4 underline hover:no-underline">
+      Stop Impersonation
+    </button>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-12">
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center gap-3">
+        <div class="size-8 text-primary">
+          <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">Looma</h1>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 uppercase tracking-widest text-[10px] font-bold">
+        <ng-container *ngFor="let item of navigationItems">
+          <!-- Simple Link -->
+          <a *ngIf="!item.children" 
+             [routerLink]="item.route" 
+             routerLinkActive="text-primary"
+             class="hover:text-primary transition-colors">
+            {{ item.label }}
+          </a>
+          
+          <!-- Dropdown Menu -->
+          <div *ngIf="item.children" class="relative group">
+            <button class="hover:text-primary transition-colors flex items-center gap-1">
+              {{ item.label }}
+              <span class="material-symbols-outlined text-xs">expand_more</span>
+            </button>
+            <div class="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-zinc-900 rounded-lg shadow-lg border border-slate-200 dark:border-zinc-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+              <a *ngFor="let child of item.children"
+                 [routerLink]="child.route"
+                 class="block px-4 py-3 text-sm normal-case tracking-normal hover:bg-primary/10 first:rounded-t-lg last:rounded-b-lg transition-colors">
+                {{ child.label }}
+              </a>
+            </div>
+          </div>
+        </ng-container>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-6">
+      <!-- Search -->
+      <div class="hidden md:flex items-center bg-primary/5 dark:bg-primary/10 rounded-full px-4 py-2 border border-primary/10">
+        <span class="material-symbols-outlined text-primary text-xl">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-slate-400 outline-none" placeholder="Search crafts..." type="text"/>
+      </div>
+
+      <!-- Cart (only for buyers) -->
+      <button *ngIf="!authService.isAdmin() && !authService.isArtisanUser()" 
+              routerLink="/cart" 
+              class="p-2 hover:bg-primary/10 rounded-full transition-colors relative">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span *ngIf="cartItemCount > 0" class="absolute top-1 right-1 size-2 bg-primary rounded-full"></span>
+      </button>
+      
+      <!-- Guest User Menu -->
+      <div *ngIf="!isAuthenticated" class="flex items-center gap-2">
+        <button routerLink="/login" class="px-4 py-2 text-sm font-bold hover:text-primary transition-colors">
+          Sign In
+        </button>
+        <button routerLink="/register" class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90 transition-colors">
+          Join
+        </button>
+      </div>
+      
+      <!-- Authenticated User Menu -->
+      <div *ngIf="isAuthenticated" class="relative">
+        <button (click)="toggleUserMenu()" 
+                class="flex items-center gap-3 p-2 hover:bg-primary/10 rounded-full transition-colors">
+          <span class="hidden md:block text-sm font-medium">
+            {{ currentUser?.firstName }}
+          </span>
+          <div class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white font-bold text-sm">
+            {{ currentUser?.firstName?.charAt(0) }}{{ currentUser?.lastName?.charAt(0) }}
+          </div>
+        </button>
+
+        <!-- User Dropdown Menu -->
+        <div *ngIf="showUserMenu" 
+             class="absolute right-0 mt-2 w-64 bg-white dark:bg-zinc-900 rounded-lg shadow-lg border border-slate-200 dark:border-zinc-800 py-2">
+          <!-- User Info -->
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-zinc-800">
+            <p class="font-bold">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</p>
+            <p class="text-xs text-slate-500">{{ currentUser?.email }}</p>
+            <p *ngIf="authService.getUserRole()" class="text-xs text-primary font-bold mt-1">
+              {{ authService.getUserRole() }}
+            </p>
+          </div>
+
+          <!-- Menu Items -->
+          <a *ngFor="let item of userMenuItems"
+             [routerLink]="item.route"
+             (click)="showUserMenu = false"
+             class="flex items-center gap-3 px-4 py-3 hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined text-xl">{{ item.icon }}</span>
+            <span class="text-sm font-medium">{{ item.label }}</span>
+          </a>
+
+          <!-- Logout -->
+          <button (click)="logout()" 
+                  class="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 transition-colors border-t border-slate-200 dark:border-zinc-800">
+            <span class="material-symbols-outlined text-xl">logout</span>
+            <span class="text-sm font-medium">Logout</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button (click)="toggleMobileMenu()" class="lg:hidden p-2 hover:bg-primary/10 rounded-full transition-colors">
+        <span class="material-symbols-outlined">{{ showMobileMenu ? 'close' : 'menu' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div *ngIf="showMobileMenu" class="lg:hidden border-t border-primary/10 bg-background-light dark:bg-background-dark">
+    <nav class="max-w-7xl mx-auto px-6 py-4 space-y-2">
+      <ng-container *ngFor="let item of navigationItems">
+        <!-- Simple Link -->
+        <a *ngIf="!item.children" 
+           [routerLink]="item.route" 
+           (click)="showMobileMenu = false"
+           class="block py-3 px-4 rounded-lg hover:bg-primary/10 transition-colors font-bold text-sm">
+          {{ item.label }}
+        </a>
+        
+        <!-- Expandable Section -->
+        <div *ngIf="item.children" class="space-y-1">
+          <div class="py-3 px-4 font-bold text-sm text-slate-500">{{ item.label }}</div>
+          <a *ngFor="let child of item.children"
+             [routerLink]="child.route"
+             (click)="showMobileMenu = false"
+             class="block py-2 px-8 rounded-lg hover:bg-primary/10 transition-colors text-sm">
+            {{ child.label }}
+          </a>
+        </div>
+      </ng-container>
+    </nav>
+  </div>
+</header>
+
+<!-- Click outside to close menus -->
+<div *ngIf="showUserMenu || showMobileMenu" 
+     (click)="showUserMenu = false; showMobileMenu = false" 
+     class="fixed inset-0 z-40"></div>

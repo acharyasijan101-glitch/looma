@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Art of the Backstrap Loom | Looma Journal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                        "cream": "#F9F7F2",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 5.5rem;
+            line-height: 1;
+            padding-right: 0.75rem;
+            font-weight: 800;
+            color: #cf5417;
+            font-family: 'Manrope', sans-serif;
+        }
+        .reading-progress-bar {
+            height: 3px;
+            background: #cf5417;
+            width: 45%; /* Simulated progress */
+        }
+    </style>
+</head>
+<body class="bg-cream dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<!-- Sticky Navigation & Progress -->
+<nav class="sticky top-0 z-50 bg-cream/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-primary/10">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-12">
+<a class="flex items-center gap-2 group" href="#">
+<div class="text-primary">
+<svg class="size-8" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-xl font-extrabold tracking-tight">LOOMA</span>
+</a>
+<div class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-widest uppercase">
+<a class="hover:text-primary transition-colors" href="#">Journal</a>
+<a class="hover:text-primary transition-colors" href="#">Artisans</a>
+<a class="hover:text-primary transition-colors" href="#">Shop</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-2xl hover:text-primary transition-colors">search</button>
+<button class="material-symbols-outlined text-2xl hover:text-primary transition-colors">shopping_bag</button>
+<button class="bg-primary text-white px-6 py-2.5 rounded-full text-sm font-bold tracking-wide hover:bg-primary/90 transition-all">Sign In</button>
+</div>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-800">
+<div class="reading-progress-bar"></div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-[90vh] flex items-end overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" data-alt="Artisan weaver working on a traditional backstrap loom in sunlight" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDd4ZmDPPt3scSaFW82DSOLBHTHh6u-nIKb9LwrS8zJr0qhzKt9NyHOFAe7egWVSA0IM3Id-IZ7RrQQmhJz5wNFSIjCHkMQntOypkFbiuEVrv6vj6IRWXnBjQAJN68qfdcHw9ow3t6n9ZYaQtjXzQrc6FiNlbzH6Ae77lDp7L9rTcELh8TFJKZpldkodJ5wGQ24jjahiHI-z3-DAea9000eNiJ6Lq8yiMW30IZu6BnhGSV-UFh_5numnhmGFH7hINS1EgHcRvL3pGI')">
+</div>
+<div class="relative max-w-7xl mx-auto px-6 pb-24 w-full">
+<div class="max-w-3xl">
+<span class="inline-block bg-primary/20 backdrop-blur-md text-primary px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-6">Technique Spotlight</span>
+<h1 class="text-white text-6xl md:text-8xl font-extrabold leading-[1.1] tracking-tight mb-8">
+                    The Art of the <br/><span class="text-primary italic">Backstrap Loom</span>
+</h1>
+<div class="flex items-center gap-4 text-white/80">
+<div class="size-12 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of the author Sofia Mendez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVi99a3-_S-ez62PDc8Qg_sMM8-bcVJxF-PYoZNyY-t2c5NLK9k-thsjqJuKQhQ0uuq1WRrqPJ1rzx12zCSmx1DgY713moUVVX2zWWyXAUAgQLbiJJqTFH4dsPW0hAgdSt3Ba3_OyDStSrrMYeOSXKYOHP6Sw9anIViQ0QAUXMjHUBcFZj0Q76OyyqitNX2T_PgBucW-l7jeDuijjQvPd23W4ZUCpjcJDP_bWxCUWOhc7RTfK6qihcNdAVu2sowZB_I_vAbCTrPNE"/>
+</div>
+<div>
+<p class="font-bold text-white">By Sofia Mendez</p>
+<p class="text-sm">Master Weaver &amp; Historian • 12 Min Read</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Left Column: Article Content -->
+<article class="lg:col-span-8 space-y-12">
+<p class="drop-cap text-xl md:text-2xl leading-relaxed text-slate-700 dark:text-slate-300">
+                    he backstrap loom is perhaps one of the oldest and most intimate tools of human creation. Unlike its floor-dwelling counterparts, the backstrap loom requires the weaver’s own body to provide the tension needed to create cloth. It is a rhythmic dance between human and thread, where every breath and movement influences the final tapestry. 
+                </p>
+<p class="text-xl leading-relaxed text-slate-700 dark:text-slate-300">
+                    For centuries, artisans across Central and South America have used this portable tool to weave complex narratives into every thread. These textiles are more than just garments; they are cultural archives, carrying symbols of identity, lineage, and spiritual belief.
+                </p>
+<!-- Embedded Shoppable Image -->
+<div class="relative group rounded-xl overflow-hidden my-16">
+<img class="w-full h-auto aspect-[4/3] object-cover" data-alt="Close up of vibrant woven textile patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCej9q9V1-5teMRakBg7lkf9Krd0v_bD1qLUVzQEXaZjPRCbl6CSfc3mx47AkqhD6lJ_eDOs7UEOMtESfV72F41F_Puf28X0X7q2Z7BmnGCGR6azwWR5KmIP8IdJ3PUQX07LgkFPH6TIh-EtZ-AePQuawb8RonLsqo5gPYgfGL1YZ7C29t7F8L9orI6gWWzAy7S7eMMxbAv0EmafP2rbGQU_MpqIo5wgLDHMTEVnsapcn2wzhlhNUBSPo7Md95nZB6Vh-HU2SZGYFc"/>
+<!-- Shoppable Hotspot 1 -->
+<div class="absolute top-1/4 left-1/3 group/dot">
+<button class="size-8 bg-primary rounded-full flex items-center justify-center text-white shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">shopping_bag</span>
+</button>
+<div class="absolute top-10 left-0 bg-white dark:bg-slate-800 p-4 rounded-lg shadow-2xl w-48 opacity-0 group-hover/dot:opacity-100 transition-opacity pointer-events-none">
+<p class="font-bold text-xs uppercase text-primary mb-1">Indigo Collection</p>
+<p class="text-sm font-semibold mb-2">Sacred Sun Scarf</p>
+<p class="text-primary font-bold">$125.00</p>
+</div>
+</div>
+<!-- Shoppable Hotspot 2 -->
+<div class="absolute bottom-1/3 right-1/4 group/dot">
+<button class="size-8 bg-primary rounded-full flex items-center justify-center text-white shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">shopping_bag</span>
+</button>
+<div class="absolute top-10 left-0 bg-white dark:bg-slate-800 p-4 rounded-lg shadow-2xl w-48 opacity-0 group-hover/dot:opacity-100 transition-opacity pointer-events-none">
+<p class="font-bold text-xs uppercase text-primary mb-1">New Arrival</p>
+<p class="text-sm font-semibold mb-2">Heritage Table Runner</p>
+<p class="text-primary font-bold">$89.00</p>
+</div>
+</div>
+</div>
+<h2 class="text-4xl font-extrabold tracking-tight mt-16 mb-6">The Soul of the Warp and Weft</h2>
+<p class="text-xl leading-relaxed text-slate-700 dark:text-slate-300">
+                    The process begins long before the loom is set. It starts with the spinning of the wool or cotton, the gathering of natural dyes—cochineal for reds, indigo for blues, and marigold for yellows. Each color choice is intentional, reflecting the weaver’s environment and personal history.
+                </p>
+<!-- Artisan Pull Quote -->
+<blockquote class="border-l-4 border-primary pl-8 my-16 py-4">
+<p class="text-3xl font-medium italic leading-snug text-slate-900 dark:text-slate-100 mb-6">
+                        "When I sit at my loom, I am not just making a cloth. I am speaking with my grandmother, and her grandmother before her. Each thread is a word in a language that doesn't need a voice."
+                    </p>
+<cite class="not-italic flex items-center gap-4">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">face</span>
+</div>
+<div>
+<span class="block font-bold">Elena Quiche</span>
+<span class="text-sm text-slate-500 uppercase tracking-widest">Master Artisan, Guatemala</span>
+</div>
+</cite>
+</blockquote>
+<h3 class="text-2xl font-bold mt-12 mb-4">Preserving the Heritage</h3>
+<p class="text-xl leading-relaxed text-slate-700 dark:text-slate-300">
+                    In a world of fast fashion and machine-made efficiency, the backstrap loom stands as a testament to the value of patience. It can take weeks, or even months, to complete a single piece. This deliberate pace is exactly what Looma aims to preserve and celebrate through our direct partnerships with artisan cooperatives.
+                </p>
+</article>
+<!-- Right Column: Sidebar -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Regional History Card -->
+<div class="bg-primary/5 dark:bg-white/5 p-8 rounded-xl border border-primary/10">
+<h4 class="text-xs font-bold uppercase tracking-widest text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">public</span>
+                        Regional Heritage
+                    </h4>
+<h3 class="text-2xl font-bold mb-4">Guatemala: The Altiplano</h3>
+<div class="aspect-video rounded-lg overflow-hidden mb-4">
+<img class="w-full h-full object-cover grayscale" data-alt="Black and white landscape of Guatemalan mountains" data-location="Guatemala" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADRQEBYR7X5pbwiHZDoZk0XT0Vbgb5VTCuPDD1Q_qHxLhJeSU7uXMFphP9qlhIt0YMC195JO_4sPmFNlnMDkAti2hQi4PIbvA6uYtVH-1V1P-N1yEv2Sa3dklyblAvKMUBVEmtH74m5O-oVWcy8J5GF6FKn-q0I-d0Wshmsb86suwPmS0lIRDUS7S7_f6csjugqCyGeXuHyRv2en-Ze6_FSOUy8rQ-mL2BC2DJIZkQZw6p5h-I2WFvLrGeaBfU803qCCH0fT3d0ZA"/>
+</div>
+<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        In the highlands of Guatemala, weaving patterns are specific to each village. A trained eye can tell exactly where a woman is from just by looking at the geometric designs on her <i>huipil</i>.
+                    </p>
+<a class="inline-flex items-center gap-2 text-primary font-bold text-sm mt-6 hover:gap-3 transition-all" href="#">
+                        Explore the Region <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Shoppable Side Widget -->
+<div class="space-y-6 sticky top-28">
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500">Shop the article</p>
+<div class="flex items-center gap-4 p-4 rounded-lg bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800 group cursor-pointer hover:border-primary transition-all">
+<div class="size-20 bg-slate-100 rounded overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="Handwoven cushion cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVvyt_BOAXxHoGO2XqiP8vurLlaqI0KgwfcrNXceT9Op6cSKfH_hw9rWdB3ETBiir9S3iawDvi6d0dDWl56k_y7P7W-4LyqMYTThCi97dOc8-XNs6QyRh5uhMT0au0vVE3TueqG9Y9Km3hUnQ73RFZUX7jw-i-lrjQCvpRlinh2ZWUNPAAxkjC9PFnBP5XVc1HVmjghNJd890zbVwXjLkLFs1X2hC2_blNON03pRdE6xqVrA5CUMUBLzIZzQEF0woxSlvniyAx7V0"/>
+</div>
+<div>
+<p class="font-bold text-sm">Terracotta Cushion</p>
+<p class="text-primary font-bold text-sm">$65.00</p>
+<button class="text-xs text-slate-400 mt-2 flex items-center gap-1 group-hover:text-primary">
+                                Add to Bag <span class="material-symbols-outlined text-[12px]">add</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-lg bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800 group cursor-pointer hover:border-primary transition-all">
+<div class="size-20 bg-slate-100 rounded overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="Indigo handwoven table runner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfgI9wTrP95MoZhkoBacf3x-_fOAq4JmI6GXITQLY_fIEP5hUOQYypqWKhIziesx9YbYff2rDcHj6xkalfaXXWDw8GV21BZiPD9vFjYNM516Zvq97v22VheBglimXQtajtyAlCNgndWoTk5gH0gyb04FlbEXNotab24BWzXh0TJcItzT18DuOR0ejZmc26clmOi5qQ4Ai3ST8QZ9ErhvGYf7Zqo99jgcoz-dMbpkosW8Ker-hncJhejzBsIjRpAt6NUxxMehrJPjo"/>
+</div>
+<div>
+<p class="font-bold text-sm">Indigo Runner</p>
+<p class="text-primary font-bold text-sm">$95.00</p>
+<button class="text-xs text-slate-400 mt-2 flex items-center gap-1 group-hover:text-primary">
+                                Add to Bag <span class="material-symbols-outlined text-[12px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer Collection Section -->
+<section class="bg-background-light dark:bg-slate-900/50 py-24 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<h2 class="text-4xl font-extrabold tracking-tight mb-4">The Loom Collection</h2>
+<p class="text-slate-600 dark:text-slate-400 max-w-lg">Bring the heritage of traditional backstrap weaving into your home with our curated seasonal collection.</p>
+</div>
+<a class="bg-primary text-white px-8 py-4 rounded-lg font-bold hover:shadow-xl hover:-translate-y-1 transition-all" href="#">
+                    View Entire Shop
+                </a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisan handwoven throw blanket" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtniefAeoM3TVqt1m1avdo-JgUIW6otanjKGghUz4lfPnFRqtYTUh3qaKsIAX6KMxe0pEslJ4zeV_ZSVTQ0ACi_HEaNAzrj2UBWB5ufavIe8KZU_pIMBjbm0zGMWosA2R0scPNmyjAKD0FPOj4y737OS--M8nPbqU8nRQMFQGqDX7o-p71Pa86yUSARUgcHzZy65bVIiX2f4giaHjMgjYV8SK8968oCQ4gClveyi6IGltecyPEiv87whj8QB59PxQXW_qt_JlZ2uc"/>
+<button class="absolute bottom-4 right-4 bg-white/90 backdrop-blur size-10 rounded-full flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Textiles</p>
+<h4 class="font-bold text-lg mb-1">Mountain Mist Throw</h4>
+<p class="text-primary font-bold">$180.00</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Set of handwoven placemats" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC94TlOh9q-xDvfU2Z_0IACtMmPN8KpWwzf0KRcRaN3Npzt44VhH8WeMmbjHH6GBkTRxSycPv9ia-_wXcR8JzsW4q8EET16dFX7G43U7fB-atlSBmdRFXlqRvGcamFA5seXDDGffvyihb1p0R44uOaWZNz5Q2hcWoxftqGRDYRrT0_eENUyIwAKjBa6Kvi4MAR4H2WMaQqprKZ3rX0hOmzAh-vHdmiGT3HT10FhIMfM7pH5o2dyt5mcfT_hHL52tF0aVnOH3hFwYzE"/>
+<button class="absolute bottom-4 right-4 bg-white/90 backdrop-blur size-10 rounded-full flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Dining</p>
+<h4 class="font-bold text-lg mb-1">Sunrise Placemat Set</h4>
+<p class="text-primary font-bold">$45.00</p>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handwoven cotton wall hanging" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOJhYCi150wKQDMZ62mEJKb3oT6fHDA49jXmsFCxeWzkQsG3cxueYMROWRZQrN5Sm0iU_EjtL5LSVw9lTJeRYR2ahZevMzm2DaNonUq5-CiaZSFJK1oeYAIifJ2F4CLmhLOGrToH2TJJkLp1Ie4msIyci45B64VY2npg4EJWbPf6nJh0VoY-DcJWK1F3bv_Jxo1SFCgbSW_M7wL7RLdNesCRoGaER9rXd_fxMdKug6D2zzk76UmW-GYJ_0Oygev5bqlvUVb6jRNOg"/>
+<button class="absolute bottom-4 right-4 bg-white/90 backdrop-blur size-10 rounded-full flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Decor</p>
+<h4 class="font-bold text-lg mb-1">Ancient Path Tapestry</h4>
+<p class="text-primary font-bold">$320.00</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Small woven shoulder bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1cWQNQc3x9LcpvOIwfEUbPD1cF_erDlv-P2OxCYOirgecmbJz6_u9hdR7Zjf77Rt-ZfzL2JOaKh9zrWowUiZU0cIZth5VO3dC1TQ10VyEChQUkwJ14WhF8tDqF9VKfQHd3m3X-Gxiv7STNIaimQ3A3htncUfE5sIY4dbkJWM26-FX-YGCqx7kZ9mi6qkdq7Fxit17i-3Ou0rk7F5GXnyffEu9qbQfTs_iVzvDtpLVExvWFh7Gl1VN41VBlE8EX4zQO6alubYMfFA"/>
+<button class="absolute bottom-4 right-4 bg-white/90 backdrop-blur size-10 rounded-full flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Accessories</p>
+<h4 class="font-bold text-lg mb-1">Market Crossbody Bag</h4>
+<p class="text-primary font-bold">$78.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Bottom -->
+<footer class="bg-slate-900 text-white py-20 px-6">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-sm">
+<a class="flex items-center gap-2 mb-6" href="#">
+<div class="text-primary">
+<svg class="size-8" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="text-2xl font-extrabold tracking-tight">LOOMA</span>
+</a>
+<p class="text-slate-400 leading-relaxed">
+                    Celebrating the intersection of heritage craft and modern design. We partner with master artisans worldwide to bring you pieces that tell a story.
+                </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12 text-sm">
+<div>
+<h5 class="font-bold mb-6 text-primary uppercase tracking-widest">Explore</h5>
+<ul class="space-y-4 text-slate-400">
+<li><a class="hover:text-white transition-colors" href="#">Our Story</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Artisans</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Journal</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Impact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-primary uppercase tracking-widest">Shop</h5>
+<ul class="space-y-4 text-slate-400">
+<li><a class="hover:text-white transition-colors" href="#">All Products</a></li>
+<li><a class="hover:text-white transition-colors" href="#">New Arrivals</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Best Sellers</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Collections</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-primary uppercase tracking-widest">Support</h5>
+<ul class="space-y-4 text-slate-400">
+<li><a class="hover:text-white transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Shipping</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Returns</a></li>
+<li><a class="hover:text-white transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+<p>© 2024 Looma Journal. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="hover:text-white" href="#">Privacy Policy</a>
+<a class="hover:text-white" href="#">Terms of Service</a>
+<a class="hover:text-white" href="#">Cookies</a>
+</div>
+</div>
+</footer>
+</body></html>

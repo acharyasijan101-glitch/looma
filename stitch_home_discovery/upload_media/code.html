@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma - Upload Media</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center justify-between p-4 max-w-2xl mx-auto w-full">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold">Upload Media</h1>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</div>
+</header>
+<main class="max-w-2xl mx-auto p-4 pb-32">
+<!-- Progress Indicator -->
+<div class="mb-8">
+<div class="flex justify-between items-end mb-2">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-primary">Step 1 of 4</span>
+<h2 class="text-sm font-medium opacity-70">Media Capture</h2>
+</div>
+<span class="text-sm font-bold">25%</span>
+</div>
+<div class="h-1.5 w-full bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/4 rounded-full"></div>
+</div>
+</div>
+<!-- Header Section -->
+<div class="mb-8">
+<h2 class="text-3xl font-bold leading-tight mb-2">Showcase your craft</h2>
+<p class="text-slate-600 dark:text-slate-400">
+                High-quality visuals help your work stand out. Use natural lighting and show multiple angles to attract more buyers.
+            </p>
+</div>
+<!-- Guidelines Card -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-5 mb-8">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<h3 class="font-bold text-primary">Gallery-First Quality</h3>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">light_mode</span>
+<span>Use soft, natural daylight for the truest colors.</span>
+</li>
+<li class="flex items-start gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">layers</span>
+<span>Show at least 3 angles and one "In-use" lifestyle shot.</span>
+</li>
+<li class="flex items-start gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">videocam</span>
+<span>Upload a 15-second process video to build trust.</span>
+</li>
+</ul>
+</div>
+<!-- Media Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+<!-- Featured Slot -->
+<div class="col-span-2 aspect-[4/5] relative rounded-xl border-2 border-dashed border-primary/30 flex flex-col items-center justify-center bg-primary/5 hover:bg-primary/10 transition-all group cursor-pointer" data-alt="Primary product photo placeholder">
+<div class="flex flex-col items-center text-center p-6">
+<div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">add_a_photo</span>
+</div>
+<span class="font-bold text-lg mb-1">Cover Photo</span>
+<span class="text-xs text-slate-500">The first thing buyers see</span>
+</div>
+<div class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">Required</div>
+</div>
+<!-- Side View -->
+<div class="aspect-square relative rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 hover:border-primary/50 transition-all cursor-pointer" data-alt="Product side view placeholder">
+<span class="material-symbols-outlined text-slate-400 mb-2">side_navigation</span>
+<span class="text-xs font-medium text-slate-500">Side View</span>
+</div>
+<!-- In-use Shot -->
+<div class="aspect-square relative rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 hover:border-primary/50 transition-all cursor-pointer" data-alt="Product lifestyle or in use shot placeholder">
+<span class="material-symbols-outlined text-slate-400 mb-2">home_repair_service</span>
+<span class="text-xs font-medium text-slate-500">In-use Shot</span>
+</div>
+<!-- Video Slot -->
+<div class="aspect-square relative rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 hover:border-primary/50 transition-all cursor-pointer" data-alt="Process video upload placeholder">
+<div class="absolute top-2 right-2 flex items-center justify-center w-6 h-6 bg-primary/20 rounded-full">
+<span class="material-symbols-outlined text-primary text-xs">play_arrow</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 mb-2">videocam</span>
+<span class="text-xs font-medium text-slate-500">Process Video</span>
+</div>
+<!-- Generic Add -->
+<div class="aspect-square relative rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 hover:border-primary/50 transition-all cursor-pointer" data-alt="Generic additional media upload placeholder">
+<span class="material-symbols-outlined text-slate-400">add</span>
+</div>
+</div>
+<!-- Quick Capture Actions -->
+<div class="flex flex-col sm:flex-row gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 py-4 px-6 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-primary">photo_library</span>
+                Upload Gallery
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-4 px-6 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-primary">photo_camera</span>
+                Take Photo
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation CTA -->
+<footer class="fixed bottom-0 left-0 right-0 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 p-4 z-50">
+<div class="max-w-2xl mx-auto flex items-center gap-4">
+<div class="hidden sm:block">
+<p class="text-xs font-medium opacity-60">NEXT STEP</p>
+<p class="text-sm font-bold">Product Details</p>
+</div>
+<button class="flex-1 bg-primary text-white py-4 px-8 rounded-xl font-bold shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+                Continue to Details
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+</body></html>

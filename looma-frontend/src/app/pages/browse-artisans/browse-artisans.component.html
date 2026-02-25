@@ -1,0 +1,95 @@
+<div class="min-h-screen bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+  <!-- Header Section -->
+  <header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+    <div class="flex items-center justify-between px-4 h-16 max-w-screen-xl mx-auto">
+      <button (click)="goBack()" class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+        <span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back_ios_new</span>
+      </button>
+      <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 font-display">Browse Artisans</h1>
+      <button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+        <span class="material-symbols-outlined text-slate-900 dark:text-slate-100">tune</span>
+      </button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex overflow-x-auto no-scrollbar px-4 gap-6 border-t border-primary/5">
+      <a *ngFor="let category of categories" 
+         (click)="selectCategory(category)"
+         class="flex flex-col items-center justify-center border-b-2 py-3 shrink-0 cursor-pointer transition-colors"
+         [class.border-primary]="selectedCategory === category"
+         [class.text-primary]="selectedCategory === category"
+         [class.border-transparent]="selectedCategory !== category"
+         [class.text-slate-500]="selectedCategory !== category">
+        <span class="text-sm font-semibold tracking-wide" 
+              [class.font-bold]="selectedCategory === category">{{ category }}</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="flex items-center justify-center py-20">
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto"></div>
+      <p class="mt-4 text-slate-500">Loading artisans...</p>
+    </div>
+  </div>
+
+  <!-- Main Content: Artisan Grid -->
+  <main *ngIf="!loading" class="max-w-screen-xl mx-auto p-4 mb-24">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Artisan Card -->
+      <div *ngFor="let artisan of artisans" 
+           (click)="goToArtisan(artisan.id)"
+           class="group relative flex flex-col gap-3 cursor-pointer">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+          <img [src]="artisan.profileImageUrl || 'https://via.placeholder.com/300x400'" 
+               [alt]="artisan.name"
+               class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105">
+          <div class="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 dark:bg-slate-800/90 shadow-lg">
+            <span class="material-symbols-outlined text-primary text-[20px]">person</span>
+          </div>
+        </div>
+        <div class="flex flex-col px-1">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 leading-tight">{{ artisan.name }}</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{{ artisan.specialty || 'Master Artisan' }}</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">{{ artisan.location || 'Remote Region' }}</p>
+          <div class="flex items-center gap-2 mt-2">
+            <div class="flex items-center text-xs text-slate-500">
+              <span class="material-symbols-outlined text-sm mr-1">inventory_2</span>
+              {{ artisan.productCount || 0 }} products
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="artisans.length === 0" class="text-center py-20">
+      <span class="material-symbols-outlined text-6xl text-slate-300 mb-4">groups</span>
+      <h2 class="text-2xl font-bold mb-4">No artisans found</h2>
+      <p class="text-slate-500 mb-8">Try adjusting your filters</p>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-lg border-t border-primary/10 px-6 pb-6 pt-3">
+    <div class="flex items-center justify-between max-w-screen-xl mx-auto">
+      <a routerLink="/" class="flex flex-col items-center gap-1 group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">home</span>
+        <span class="text-[10px] font-bold tracking-wider text-slate-400 group-hover:text-primary uppercase">Home</span>
+      </a>
+      <a routerLink="/artisans" class="flex flex-col items-center gap-1 group">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">grid_view</span>
+        <span class="text-[10px] font-bold tracking-wider text-primary uppercase">Browse</span>
+      </a>
+      <a routerLink="/cart" class="flex flex-col items-center gap-1 group relative">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">shopping_bag</span>
+        <span class="text-[10px] font-bold tracking-wider text-slate-400 group-hover:text-primary uppercase">Basket</span>
+      </a>
+      <a routerLink="/login" class="flex flex-col items-center gap-1 group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">person</span>
+        <span class="text-[10px] font-bold tracking-wider text-slate-400 group-hover:text-primary uppercase">Profile</span>
+      </a>
+    </div>
+  </nav>
+</div>

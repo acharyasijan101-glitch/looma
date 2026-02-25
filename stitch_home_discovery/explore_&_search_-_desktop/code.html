@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma | Explore Global Artisans</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#cf5417",
+                "background-light": "#f8f6f6",
+                "background-dark": "#211611",
+              },
+              fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between gap-8">
+<!-- Logo -->
+<div class="flex items-center gap-3 shrink-0">
+<div class="size-10 bg-primary flex items-center justify-center rounded-lg text-white">
+<span class="material-symbols-outlined text-2xl">diamond</span>
+</div>
+<h1 class="text-2xl font-800 tracking-tight text-slate-900 dark:text-slate-50">Looma</h1>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-2xl">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-slate-400" placeholder="Search for ceramics, textiles, or regions..." type="text"/>
+</div>
+</div>
+<!-- Nav Actions -->
+<nav class="hidden lg:flex items-center gap-8 shrink-0">
+<a class="font-semibold text-primary" href="#">Explore</a>
+<a class="font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Artisans</a>
+<a class="font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Journal</a>
+<div class="flex items-center gap-4 pl-4 border-l border-slate-200 dark:border-slate-700">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<div class="size-10 rounded-full overflow-hidden border-2 border-primary/20 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="User profile avatar smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoxnVMZ1TPgWHIVK9GGS7Ss8wzy41UEu9psLB0f0oKbAkEQtYYvQBxUy3ULoVk5G2F5hF83ZaEIJSM5rglrIXdseZHDFjXB4MFNkRB7iFto-buZr0UCYcTnoXibaNiKlxNMCjtqOx-ZsWSI0GQb36KgilctRHSv_MUzfoodNCYMIe7izBJEf19khAIWYiNyh8SMCo-eNPdp9kur1_6lg45GGcPtE6CUc2CLMRodeXKB0uZRJQFaUkL2i0hGG-xp-NU0odGaK4nYus"/>
+</div>
+</div>
+</nav>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-6 py-8 flex gap-10">
+<!-- Sidebar Filters -->
+<aside class="w-64 shrink-0 hidden md:block">
+<div class="sticky top-28 space-y-8">
+<!-- Filter Section: Region -->
+<div>
+<h3 class="text-sm font-800 uppercase tracking-wider text-slate-400 mb-4">Regions</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Oaxaca, Mexico</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Tuscany, Italy</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">High Atlas, Morocco</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Kyoto, Japan</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Alentejo, Portugal</span>
+</label>
+</div>
+</div>
+<hr class="border-slate-200 dark:border-slate-800"/>
+<!-- Filter Section: Craft -->
+<div>
+<h3 class="text-sm font-800 uppercase tracking-wider text-slate-400 mb-4">Craft Type</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Ceramics</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Textiles</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Woodwork</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-primary/5 rounded-lg cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Basketry</span>
+</label>
+</div>
+</div>
+<!-- Featured Artisan Card in Sidebar -->
+<div class="bg-primary/10 rounded-xl p-5 border border-primary/20">
+<p class="text-xs font-bold text-primary uppercase mb-2">Artisan of the Month</p>
+<h4 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">Mateo Solis</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Master weaver preserving Zapotec traditions in Oaxaca for over 40 years.</p>
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-bold hover:brightness-110 transition-all">Read Story</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1">
+<!-- Breadcrumbs and Result Count -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<nav class="flex items-center gap-2 text-sm text-slate-500 mb-1">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Explore</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-100 font-semibold">Ceramics</span>
+</nav>
+<h2 class="text-3xl font-800 text-slate-900 dark:text-slate-50">Handmade Ceramics</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-sm text-slate-500 font-medium whitespace-nowrap">Showing 124 results</span>
+<select class="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary">
+<option>Sort by: Most Popular</option>
+<option>Sort by: Newest</option>
+<option>Sort by: Region</option>
+</select>
+</div>
+</div>
+<!-- Artisan Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<article class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-4 bg-slate-200">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handcrafted minimalist ceramic vases on shelf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-Ti9p1Rif2qGx-QviuMK4bXUeq8uLG-3i4ZY_Z3czxMc9iVeCdW15Sy4Ip0Ee3KH9kRr-BvjbqhMWr-t3oY8_AxRe8SGC7r1BxFebuIh4A2PnEwhBPiJXuwfwusUjYYlmCxE8LOpo3vDTN_wHd35xqzSOj7XDr_QYVRTA58kZsOvnaBQVkJul-tE0IZq4fYjR3r7_a6zuKafnaY-22VNerJqB6ZTHpffllWfLU5dfVP_ZT-487msBry51i53a_IhbBd7NNUedOZ0"/>
+<button class="absolute top-4 right-4 size-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-900 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<span class="px-3 py-1 bg-white/90 backdrop-blur text-primary text-xs font-bold rounded-full uppercase tracking-wider">Top Rated</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Isabella Rossi</h3>
+<p class="text-slate-500 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Tuscany, Italy
+                        </p>
+<p class="text-slate-400 text-sm italic">Terracotta Tableware</p>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-4 bg-slate-200">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of artisan potter wheel spinning clay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi-mkn4uXVtX7V57li_aL6XDP-KFymR63PIG0KnVHZ63P7SX2u1QpIEaMDdeOfFhtvQCY9Mmg5ntWxpVA6YjVk0g8iVM8joWAUIvbAZN9rXKaRHcNNg-suap-rvErT4UosDToOIgiu3avZuPJvpsfCl30qItJobi0GL8sa5Rkf_vK56Xw9G1yW6TxZtpyl30SONJ4DxnwqALJ2a1oLtFuAW0w_mEjHsfiECdYBOMpVvGQODJzEaOErntmFpdmBKkplJL_RYQqKHU8"/>
+<button class="absolute top-4 right-4 size-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-900 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Kenzo Tanaka</h3>
+<p class="text-slate-500 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Kyoto, Japan
+                        </p>
+<p class="text-slate-400 text-sm italic">Wabi-Sabi Stoneware</p>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-4 bg-slate-200">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Intricate blue and white ceramic tile patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh9UkFeprnl5wEsX5vwaHpsQI7wFYbSvupbumpGJcw83Y3Y2MTlEyycJQ2W_4KoE5MG2vJwXy-1hQsHTlu9MmN1y5q6H2ke0pYRLHGb9EFCROC2wOZ3MeNrwVe6bYpPj76eT43uJ4284LCPb2JcTyi8ojbGSryPRH4sa8nacf4q2rZLxnaZ8mTllqtEwzAwvYRXzGS0S1PFFPgO_zOF_AXYw-AiNqqWmM1fcjOAPabqxOrYFSL-I5P4v4UBiI6XmsUFMKBuvz5gjw"/>
+<button class="absolute top-4 right-4 size-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-900 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Ana Silva</h3>
+<p class="text-slate-500 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Alentejo, Portugal
+                        </p>
+<p class="text-slate-400 text-sm italic">Hand-painted Azulejos</p>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-4 bg-slate-200">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Earthy clay pots in a traditional workshop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnPh2iHJCjzzyvoGlSD7OSVlbw_RxiHcd8mycq1c2XWuB-941dH8KSCE7eFGeCTHDPY28Ou70_jtR3ZslxZpgUM7SzcUAZakcJqWIHapTdAYMvkOklv-O3fiQI_L1b6GyfdBoCQrc6vLU-zIy6kCJxbTwQk78ADZC2dpkjfvFz2chHVzu7DXlQaPcJdseI7y5j_9AX5a5-K6NZm9-mjfdAaanlYVGknBQYDj9wuLmqI568t6-1_UeVhfetjuNuDwU0xeEkLjD5ICs"/>
+<button class="absolute top-4 right-4 size-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-900 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Yassin El-Mansour</h3>
+<p class="text-slate-500 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            High Atlas, Morocco
+                        </p>
+<p class="text-slate-400 text-sm italic">Berber Clay Cookware</p>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-4 bg-slate-200">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract modern ceramic sculpture on display" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIZyrhCLKUUrMUnxzk8bTY3wKQOMfayH5qPs_k2qg2KbrnGLX0vKYr87glVswZTw4Wvma1z0xg3VjdLjHDMuCIf2jt5kzh7S9KiuchYvzCi4iPXzLfPBQzCckkDEvr9_ohw0Sj360AC58onpVxd3onZiw7gtNLYuGGNHobMU8Covy3jFO-t9igwevk_VDRybkCNQNbf9sMiTULDw6pzIuxbpaDO2nDmkz9X452h5hx7nfVcM9cqa8arLa1XAKxvEmwG0PNT25WveA"/>
+<button class="absolute top-4 right-4 size-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-900 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Sofia Mendez</h3>
+<p class="text-slate-500 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Oaxaca, Mexico
+                        </p>
+<p class="text-slate-400 text-sm italic">Black Clay Sculptures</p>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-4 bg-slate-200">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Colorful glazed pottery displayed in garden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXnR-SOyx9jB8ZLLAa95Qte2go5KzPLuiXohRO1hR1-RCJkFeUpU4tcR4NyF3hD9maGk_han4KIQN_-f8jVPXYoocNdRklLZg5ZzR8RnOrSQgcKjjafEx7Q1dMVXMYji4GZkAhCdjPmzvOSY3oZNsUdVCbiDMVmcnMkDFhL99UaiFv6675uOyyoyuMlx50VNWUx5ih6hWhZG4kMWImGWvZN3a0G-5QvOw-e6Ls7ZMVneGxxZIo1-rhNp6uFg61B7xW-g82zn0OxsQ"/>
+<button class="absolute top-4 right-4 size-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-900 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Luca Moretti</h3>
+<p class="text-slate-500 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Tuscany, Italy
+                        </p>
+<p class="text-slate-400 text-sm italic">Majolica Decorative Plates</p>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex items-center justify-center gap-2">
+<button class="size-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary text-slate-600 dark:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 font-bold transition-colors">2</button>
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 font-bold transition-colors">3</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 font-bold transition-colors">12</button>
+<button class="size-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary text-slate-600 dark:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="mt-20 border-t border-primary/10 bg-white dark:bg-background-dark py-12">
+<div class="max-w-[1440px] mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="space-y-4">
+<div class="flex items-center gap-2">
+<div class="size-8 bg-primary flex items-center justify-center rounded text-white">
+<span class="material-symbols-outlined text-xl">diamond</span>
+</div>
+<span class="text-xl font-800">Looma</span>
+</div>
+<p class="text-sm text-slate-500 leading-relaxed">Connecting the world's most talented artisans with people who value the soul of handmade objects.</p>
+</div>
+<div>
+<h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-primary">Discover</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">All Artisans</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Featured Regions</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Curated Collections</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-primary">Community</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Artisan Stories</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Workshops</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-primary">Newsletter</h4>
+<p class="text-xs text-slate-500 mb-4">Subscribe to receive artisan spotlights and first access to collections.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm px-4 py-2 focus:ring-primary focus:border-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto px-6 mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-slate-400">© 2024 Looma Artisanal Marketplace. All rights reserved.</p>
+<div class="flex gap-6 text-slate-400">
+<a class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">social_leaderboard</span></a>
+<a class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">camera</span></a>
+<a class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">share</span></a>
+</div>
+</div>
+</footer>
+</body></html>

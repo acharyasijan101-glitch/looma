@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma Artisan Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Main Wrapper (Mobile View Optimized) -->
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Top Header -->
+<header class="flex items-center justify-between p-4 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden">
+<img alt="Artisan Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling male artisan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD36UKLZHWtWwRYPznnSLvGikBAkyHhfxHqaIWzGQDUoKFob_fKMotBhV-RYaDwE-j5hanL8V9Bf7olWhVKmJBAMOHap_-eIa-_sqOc_2JUeMBFTKGn7gB_c8R0-K53fLX4tjodPMFjtF7-UJM0vvQgDsWT41Ol-TRrPpQZheqpCDgoMVagpe20pF40ghQJ5MdoVw8A96SaRtEilnlP72Tzmfe_rhQCulERzttFIUAftTMAPKs9875MbCFrZ4nGzE9xbQD52X4a8sM"/>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Welcome back,</p>
+<h1 class="text-base font-bold leading-tight">Mateo Arlo</h1>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-primary/5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pb-24 overflow-y-auto">
+<!-- Quick Stats Row -->
+<div class="grid grid-cols-2 gap-3 mt-2">
+<div class="col-span-2 p-5 rounded-xl bg-primary text-white shadow-lg shadow-primary/20 relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-sm font-medium opacity-90">Total Sales</p>
+<h2 class="text-3xl font-extrabold mt-1">$12,840.50</h2>
+<div class="mt-4 flex items-center gap-2 bg-white/20 w-fit px-2 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            +14.2% This Month
+                        </div>
+</div>
+<!-- Decorative background element -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+</div>
+<div class="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="size-8 rounded-lg bg-orange-100 dark:bg-orange-900/30 text-primary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-xl leading-none">shopping_basket</span>
+</div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Active Orders</p>
+<p class="text-xl font-bold mt-1">18</p>
+</div>
+<div class="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="size-8 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-600 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-xl leading-none">payments</span>
+</div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Pending Payout</p>
+<p class="text-xl font-bold mt-1">$942.00</p>
+</div>
+</div>
+<!-- Sales Chart Section -->
+<section class="mt-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Revenue Trend</h3>
+<select class="text-xs font-semibold bg-transparent border-none focus:ring-0 text-primary uppercase tracking-wider">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div class="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="h-40 w-full relative">
+<svg class="w-full h-full" viewbox="0 0 400 150">
+<!-- Simple Line Graph -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#cf5417" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#cf5417" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,120 Q50,110 80,70 T160,80 T240,40 T320,60 T400,20 V150 H0 Z" fill="url(#chartGradient)"></path>
+<path d="M0,120 Q50,110 80,70 T160,80 T240,40 T320,60 T400,20" fill="none" stroke="#cf5417" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="flex justify-between mt-2 px-1">
+<span class="text-[10px] font-bold text-slate-400 uppercase">Mon</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Wed</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Fri</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Sun</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Orders List -->
+<section class="mt-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Recent Orders</h3>
+<button class="text-xs font-bold text-primary px-3 py-1 rounded-full bg-primary/10">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Order Item -->
+<div class="flex items-center gap-4 p-3 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold truncate">#ORD-8291</p>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 uppercase">In Production</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Customer: Sarah Jenkins</p>
+<p class="text-[10px] text-slate-400 mt-1">Placed 2 hours ago</p>
+</div>
+</div>
+<!-- Order Item -->
+<div class="flex items-center gap-4 p-3 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">package_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold truncate">#ORD-8288</p>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 uppercase">Ready to Ship</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Customer: Michael Chen</p>
+<p class="text-[10px] text-slate-400 mt-1">Placed 5 hours ago</p>
+</div>
+</div>
+<!-- Order Item -->
+<div class="flex items-center gap-4 p-3 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold truncate">#ORD-8285</p>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 uppercase">In Production</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Customer: Elena Rodriguez</p>
+<p class="text-[10px] text-slate-400 mt-1">Yesterday, 4:30 PM</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 size-14 rounded-full bg-primary text-white shadow-xl shadow-primary/30 flex items-center justify-center z-20">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-3 pb-6 flex items-center justify-between z-30">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Items</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">wallet</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Payout</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,36 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-artisan-payouts',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <div class="min-h-screen bg-background-light dark:bg-background-dark">
+      <div class="max-w-7xl mx-auto px-6 py-8">
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold mb-2">Payouts</h1>
+          <p class="text-slate-600 dark:text-slate-400">Manage your earnings and payment methods</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+            <h3 class="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2">Available Balance</h3>
+            <p class="text-4xl font-bold text-green-600">$0.00</p>
+          </div>
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+            <h3 class="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2">Pending</h3>
+            <p class="text-4xl font-bold text-amber-600">$0.00</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-8 text-center">
+          <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-6xl mb-4">payments</span>
+          <h2 class="text-xl font-bold mb-2">No payouts yet</h2>
+          <p class="text-slate-500 dark:text-slate-400">Your earnings and payout history will appear here</p>
+        </div>
+      </div>
+    </div>
+  `
+})
+export class ArtisanPayoutsComponent {}

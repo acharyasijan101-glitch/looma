@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Browse Artisans | Artisan Market</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .artisan-card:hover .hover-overlay { opacity: 1; }
+        .artisan-card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-300">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+<div class="flex items-center gap-10">
+<a class="flex items-center gap-2 group" href="#">
+<div class="bg-primary p-1.5 rounded-lg text-white group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white uppercase">Artisan Market</h1>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold text-primary" href="#">Browse</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Collections</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Our Story</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Journal</a>
+</nav>
+</div>
+<div class="flex flex-1 items-center justify-end gap-6 max-w-xl">
+<div class="relative w-full max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full rounded-full border-none bg-slate-100 dark:bg-slate-800 py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all outline-none" placeholder="Search artisans..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">2</span>
+</button>
+<div class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20 bg-slate-200">
+<img class="h-full w-full object-cover" data-alt="User profile avatar smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8norPYX4X4vTPyTfgqs1YvGgWQeeXwCm1wqPbXEjkDofVZg5wXPd8R7ubDvwLR8YayQSaFIxgHvKcTlbSVQtICTMzCYTV-2mmUACsJJm_x2MNaaQtpi5CXDYkCQvCaaohkbbA3_BHynjs-56pybb-ibKhOu3na-6foqZLnMgfU-IUh9Xm83-6EygwZsii_XE-ondzack0I7Arh4IBjZ2YKd9n9JxRo-dPjs8Vv1zhHglOCB1pwStwsmJKMmAfUj22rbPi7h8Bm5I"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="mx-auto flex max-w-7xl gap-8 px-6 py-10">
+<!-- Sidebar Filters -->
+<aside class="w-64 flex-shrink-0 hidden lg:block">
+<div class="sticky top-28 space-y-8">
+<div>
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4">Region</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4 transition-all" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary">Andean Highlands</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4 transition-all" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary">Coastal Plains</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4 transition-all" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary">Amazon Basin</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4 transition-all" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary">Central Valley</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4">Category</h3>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 text-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-lg">potted_plant</span>
+<span class="text-sm">Ceramics</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined text-lg group-hover:text-primary">apparel</span>
+<span class="text-sm">Textiles</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined text-lg group-hover:text-primary">forest</span>
+<span class="text-sm">Woodwork</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined text-lg group-hover:text-primary">local_bar</span>
+<span class="text-sm">Glass Art</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined text-lg group-hover:text-primary">work</span>
+<span class="text-sm">Leather Goods</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined text-lg group-hover:text-primary">diamond</span>
+<span class="text-sm">Jewelry</span>
+</a>
+</nav>
+</div>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4">Availability</h3>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+<span class="ml-3 text-sm font-medium text-slate-700 dark:text-slate-300">Ready to Ship</span>
+</label>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1">
+<div class="mb-8">
+<nav class="mb-4 flex items-center gap-2 text-xs font-medium text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-200">Browse Artisans</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">Ceramic Artisans</h2>
+<p class="text-slate-500 dark:text-slate-400 max-w-lg">Hand-thrown vessels and sculptural pieces crafted with ancient techniques and modern souls.</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-sm font-medium text-slate-500 whitespace-nowrap">86 Artisans Found</span>
+<select class="rounded-lg border-none bg-white dark:bg-slate-800 text-sm font-semibold shadow-sm focus:ring-2 focus:ring-primary/20 py-2 pl-4 pr-10 appearance-none cursor-pointer">
+<option>Most Popular</option>
+<option>Newest Arrivals</option>
+<option>Price: Low to High</option>
+<option>Alphabetical</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Artisan Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="artisan-card group flex flex-col cursor-pointer">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100">
+<img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Handcrafted minimalist ceramic vases on shelf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-TFyaqS1zOtd7GH0iYBKVHjC6Kwt1GKFRKOPHWbCnQ2YIzarDMO7oduvmSoMBEHpCLeiLth3uFVvvLzVZcyeUf_77yqhUuaKjjGUX8tQXdtrcZNG-Z-OSSAw1Zuy2P_2dxF4ztwDbYc59a_g0RINHWm33LI_MF4Tc_CyBkdWwCL5ElwZXcns-cBt52fSatSpaWQIxue3JvYzLFYWeLyYjUEm1uHr-WxgNeqMDCjbZgo1sdbNAkq87mq6sEr3OOMumf6fZhU_MXEw"/>
+<div class="hover-overlay absolute inset-0 flex flex-col items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold text-sm tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">visibility</span>
+                                View Collective
+                            </button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-sm dark:bg-slate-900/90 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm">Featured</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">The Weaver's Circle</h3>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 mt-1">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span class="text-sm font-medium">Cusco, Peru</span>
+</div>
+<div class="mt-3 flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-background-dark overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Artisan portrait Maria" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXTyJrnQbYgQo3gpukB8gtb_4C8cilVO2Lql63_FMU3coHwmNTmqq1tF0VbghAY9YuB9OQRX6IxTGeJKGZMV-mNSLFyCVjQgSy1qCs6q0oV8U5dnhs4mRwdw_JsYZ7XLEP3squuFSff86r9fHGL6L24kAmXVdG-FCOFHzQ83i6GZE6RaVTvzpSmDKwvLG3Rz162ujTNb3E9rKeJkwr1LAcLomleBD2DlzxxzmLplyEvgeECHU2n3_cejYfjEguL5iJympQms3mEaI"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-background-dark overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Artisan portrait Juan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxwF7NbP6WS47eUXbWxsg8LqD0MGO8X47NeJpVWtoccyklZ4C4lt4MZuy5VM6HqqvBjF4-cK6IyYf06r8m_oJbXgGcgJicOh6E7dY4esyueHs5mIruaWqwXhO3E9mM8MHzYkSMQZ6fBDxlMbZED-FYvir5EzHenLyQlml3Di-s9UzbRcbuAqM-TCWN4EfsKV3COxrBxj1JcNYXfHe8FryJ35xYIYAZD4OBFm4S_cEO4NgczCFKL4A1qg5kQVtU1SnflTbYDX80mfc"/>
+</div>
+</div>
+<span class="text-xs text-slate-400">12 Master Craftsmen</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="artisan-card group flex flex-col cursor-pointer">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100">
+<img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Traditional wood carving workshop details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNPn7Pah8lD67-yBMtxjsCe3n5IZSt1_OiKtLE1Sb34aOtUVEifQH195IwjCwtMsVuLL_JzaVFwdN5NEPSRp28Dpj0YCIzcdKUIyP90kF3xtBF5Vr4Hs3ZUi8gCoBfh64U2U78rbGqRKyQOOi8A61AbXTeBYTNxRzf9ML8RyXivdXob1vhYWJeLDfYIbzjNb0v50VoY8gOE1vmEeUGXcRrAfTq7U1BLUXijT-8uTtv4_6xYYnwNfAlBdagMr_McMFdEK2yQmBlVyQ"/>
+<div class="hover-overlay absolute inset-0 flex flex-col items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold text-sm tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">visibility</span>
+                                View Collective
+                            </button>
+</div>
+</div>
+<div class="mt-4 flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Coastal Clay Studio</h3>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 mt-1">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span class="text-sm font-medium">Oaxaca, Mexico</span>
+</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-md text-slate-600 dark:text-slate-400">Ancestral Kilns</span>
+<span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-md text-slate-600 dark:text-slate-400">Organic Glaze</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="artisan-card group flex flex-col cursor-pointer">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100">
+<img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Vibrant handwoven textile pattern close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy_oTauBf2HOxMZMVX-3QSQEgupUcQtLWc4p1JfYrG_ODbqeDjktMEYqCC2OpxasLIOXIeQ34MQU3PIvhcgw3Av28zgZci4LZsPEWy3gkv4t45VJfcv2OW1_Z3q02WAjzFk19EeYrPsbzybaoiDx88yA683CoQWtePe8eUT2GRdqyPKGPys1EJg6OVgDwQJd4vdZIbHE4L9Gi0shDR_4-_Ug0oh_k5L742XU3K8mvfWhdfG6THdF4kjpC_tgrm8Ef2cAfydbfnrjQ"/>
+<div class="hover-overlay absolute inset-0 flex flex-col items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold text-sm tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">visibility</span>
+                                View Collective
+                            </button>
+</div>
+</div>
+<div class="mt-4 flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Mountain Loom Artisans</h3>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 mt-1">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span class="text-sm font-medium">Atlas Mountains, Morocco</span>
+</div>
+<div class="mt-3 flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm fill-1">star</span>
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">4.9</span>
+<span class="text-xs text-slate-400">(32 reviews)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="artisan-card group flex flex-col cursor-pointer">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100">
+<img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Polished hand-carved wooden bowl set" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW6ez3dCLB0bRRzOuUDgZBhd4uWKoboYMO8bLysp1NpN5ViyFb18uGSZI_OTdwN99jLpUUPP82rXssZ2NcNV_iw4Lq_ekd7iE7cmU0tz99A7wlOPjRKR4odXfMXA4nQ5EfdDgRwNLoioqFQWMlJIX8H8Gqw6Tu-9qFOBi-xQbCzVDoaVYr51YiSC_gBCOM1dVna08_m7_tBTfhADCemWUv5ovnf6I3jpqfDkTPJQ5jFiUR-Gl7saN0DHAz50KU4l8NnBAUTHIW97I"/>
+<div class="hover-overlay absolute inset-0 flex flex-col items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold text-sm tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">visibility</span>
+                                View Collective
+                            </button>
+</div>
+</div>
+<div class="mt-4 flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Rainforest Carvers</h3>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 mt-1">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span class="text-sm font-medium">Manaus, Brazil</span>
+</div>
+<div class="mt-3">
+<span class="text-xs text-primary font-bold">Sustainable Wood Certified</span>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="artisan-card group flex flex-col cursor-pointer">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100">
+<img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Artisanal glassware with amber tint and bubbles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCigskYJd9Ghmi-7-E694obcrdnvAfxnpvMnFcF3qzSFyxCGCZytXxb9iQ-au4alTJpiqgTy9DmD6gEMRL3frcftNHnh7-xD6R3V1OFGG58DnZUs40TqEYc3lXb1BEezDtzruL-3BvhEaWPtWZVfvutTQTuwB3mRXxFWccyip8WajiWmMSrrnGZnxbyvsz5Gl_IYJDE55kSwFsel_q8e99J7ZfRnOrT2pTgFoQAPShUc_mTqQZ0xMWnAaDG6jx4_-WoK3_pfKgyOE"/>
+<div class="hover-overlay absolute inset-0 flex flex-col items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold text-sm tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">visibility</span>
+                                View Collective
+                            </button>
+</div>
+</div>
+<div class="mt-4 flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Volcanic Glass Works</h3>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 mt-1">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span class="text-sm font-medium">Bali, Indonesia</span>
+</div>
+<div class="mt-3 flex items-center gap-4">
+<span class="text-xs text-slate-400 italic">Established 1974</span>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="artisan-card group flex flex-col cursor-pointer">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100">
+<img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Handcrafted leather satchel with brass fittings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRCh_ifQAfQMMYKJNv4eI_51fQR1FJ5q7Izlepv44-vDIw14YmXwGQGpvm6buya1goseh8jz7ZNOXg0H8RqKPg7agB2wy1-guqRukMu3TxcOseEpdJPBG4PiU_IZwH8_76MJby7q_lAGhjKUeD3pHE_NVVkal0UqT6ipENRqkud3O4snh1eQm8DEcx0wz9_k3oSzLN5TcM0E8n36vJ_9UeXzHMCbEOrhVK8cvia8S3jvrUfiZqDu3c2Ictpf-bR0-q5a5oaVmCg5c"/>
+<div class="hover-overlay absolute inset-0 flex flex-col items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold text-sm tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">visibility</span>
+                                View Collective
+                            </button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-sm dark:bg-slate-900/90 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm">Boutique</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">The Tanner's Guild</h3>
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 mt-1">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span class="text-sm font-medium">Tuscany, Italy</span>
+</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-md text-slate-600 dark:text-slate-400">Vegetable Tanned</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-16 flex flex-col items-center">
+<button class="group flex items-center gap-3 bg-white dark:bg-slate-800 px-8 py-4 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all duration-300 shadow-xl shadow-primary/10">
+                    Load More Artisans
+                    <span class="material-symbols-outlined group-hover:rotate-90 transition-transform">keyboard_arrow_down</span>
+</button>
+<div class="mt-8 flex items-center gap-4">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Page 1 of 8</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold hover:bg-slate-300 transition-colors">2</button>
+<button class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold hover:bg-slate-300 transition-colors">3</button>
+<span class="text-slate-400">...</span>
+<button class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold hover:bg-slate-300 transition-colors">8</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-100 dark:bg-background-dark/50 border-t border-primary/10 mt-20">
+<div class="mx-auto max-w-7xl px-6 py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10">
+<div class="col-span-2">
+<div class="flex items-center gap-2 mb-6">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+</div>
+<h2 class="text-lg font-extrabold tracking-tight uppercase">Artisan Market</h2>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs mb-6 leading-relaxed">Connecting conscious consumers with world-class craftsmanship. Every piece tells a story of heritage and heart.</p>
+<div class="flex gap-4">
+<a class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-6 text-slate-900 dark:text-white">Shop</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Best Sellers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ceramics</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Textiles</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-6 text-slate-900 dark:text-white">Community</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Artisan Stories</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Our Collective</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Workshop Tour</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-6 text-slate-900 dark:text-white">Support</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-slate-400">© 2024 Artisan Market Collective. Handcrafted for a better world.</p>
+<div class="flex gap-6 text-xs text-slate-400">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

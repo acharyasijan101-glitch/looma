@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma | The Art of Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-12">
+<div class="flex items-center gap-3">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-extrabold tracking-tight">Looma</h1>
+</div>
+<nav class="hidden lg:flex items-center gap-8 uppercase tracking-widest text-[10px] font-bold">
+<a class="hover:text-primary transition-colors" href="#">Collections</a>
+<a class="hover:text-primary transition-colors" href="#">Stories</a>
+<a class="hover:text-primary transition-colors" href="#">Artisans</a>
+<a class="hover:text-primary transition-colors" href="#">Origins</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-primary/5 dark:bg-primary/10 rounded-full px-4 py-2 border border-primary/10">
+<span class="material-symbols-outlined text-primary text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-slate-400" placeholder="Search crafts..." type="text"/>
+</div>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute top-1 right-1 size-2 bg-primary rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[90vh] min-h-[600px] flex items-center overflow-hidden">
+<div class="absolute inset-0">
+<img class="w-full h-full object-cover" data-alt="Moroccan weaver working on a traditional loom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGN0unQcptexHFEsSZY9-HBLZoOeawHv3996Ux1nbqIRrEpZb8Gf4IRwp5cYf_UmJI_xhgtQ1EJjTXnFEaj3E8N5d7w1h3PGa1tHfh2DOFbl7s0rtKXZ2Ykxa1HLHPhdmmPpUxFTDoQUyisdIUQM9T5TR4o_mSKELwLAozKf8sM6UI_alo9W1p6X2Kq-NIywhO0oUDt7giIPbYDkHr_NIPPFnO3e4PAA9hfMw5r_T6xGS7Ve9Cl3uCJQmQRaxphyEVPymg9vhA-kA"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background-dark/60 via-background-dark/20 to-transparent"></div>
+</div>
+<div class="relative max-w-7xl mx-auto px-6 w-full">
+<div class="max-w-2xl text-white">
+<span class="uppercase tracking-[0.3em] text-xs font-bold text-primary mb-4 block">New Editorial Collection</span>
+<h2 class="text-6xl md:text-8xl font-extrabold leading-[1.1] mb-8 tracking-tighter">
+                        The Art of <br/><span class="text-primary italic font-serif">the Atlas</span>
+</h2>
+<p class="text-lg md:text-xl text-slate-200 mb-10 font-light leading-relaxed">
+                        Connecting you to the soulful craftsmanship of Moroccan weavers. Discover the ancient stories woven into every thread.
+                    </p>
+<div class="flex gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg font-bold transition-all transform hover:scale-105">
+                            Explore Collection
+                        </button>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-lg font-bold transition-all">
+                            Read the Story
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Collections -->
+<section class="py-24 max-w-7xl mx-auto px-6">
+<div class="flex items-end justify-between mb-12">
+<div>
+<h3 class="text-3xl font-extrabold mb-2">Curated Collections</h3>
+<p class="text-slate-500 dark:text-slate-400 font-light">Handpicked masterpieces from our global artisan network.</p>
+</div>
+<a class="text-primary font-bold flex items-center gap-2 group" href="#">
+                    View All <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Collection Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Minimalist handmade ceramic bowls on a wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxO9DTneotkS9BS6YTLA_wuYP6W-LA_uVBFGrhuPlLyotZQOHyrjS0smkWSFi2RZ7mpqU2-rWnV_XCT3uO_IJd-bDRYDobpyoh03wCaCymZ9d0F09ddOcLSaY_Xb0OrViAhy0cBfkUm5jCbPvjcBhAD9DgHMWIbx6vqVfA9xWDV3MkmIs5m5iOv620v8oi21sXeFyEQ9ldFGOjbwzHaXhqf1G_BYAmp9kISGtloP691o2d9SwenKI-trTmBeBM1xj4KivNffNerHY"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h4 class="text-xl font-bold mb-1">Ceramic Soul</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Hand-thrown in Oaxaca</p>
+</div>
+<!-- Collection Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Deep blue indigo dyed fabrics hanging to dry" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzYqzf-CrJHLpHRgkISEONJ5XClMIPZqXGKJ9gIffh7oWUJ7fs08Xqev316gW94m8KPf4-24qVMkLHn9TiGLgLyfp6Iyz4VsUMkETk6r0JWxOqnFBzuIYXB4pwLV-96PCJqvJ3QyawWzNnvnS6XHRddyn4AxE3SqDOv5LS2OohLJqTfixSHlcEnmTzBvFc1pAKcyL3r8Yc2opDcJwWGtYUSJpRxsCX1GE6tblesJe1lE6q-4PlFGb5WD-exQcULsjiRUu3580m1DI"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h4 class="text-xl font-bold mb-1">Indigo Roots</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Ancient dyeing techniques</p>
+</div>
+<!-- Collection Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close up of a hand woven rug with geometric patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIIesuU_7_MNRk_ng2h41Q0RKY0ZNe2F9j1mAE8FkWXmtkW7qH9uiAEaqx-xRokQKY94YEo4kowQRHM9qR_aAiDqgbAZmdG4WDOGuQOdyaP10HQCNN7U-LJjNDoiah1QcJQie7ilqM1psk2lm0slJpG54RoD7QPy0_t2dDj8aeReAe7mkQ8IPe8acIdLCUiGbqhjtIUZZxrudeojyMFouMgxZUZOwbT86fWzfjAYJG-U1iSWZiO9_GaC2GiK9xdMlGKtRo3Z9OgI0"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h4 class="text-xl font-bold mb-1">The Weaver's Loom</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Masterpieces of the Atlas</p>
+</div>
+</div>
+</section>
+<!-- Stories from the Field (Editorial Grid) -->
+<section class="bg-primary/5 dark:bg-primary/10 py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<span class="text-primary font-bold text-xs uppercase tracking-widest mb-4 block">Editorial</span>
+<h3 class="text-4xl font-extrabold mb-4">Stories from the Field</h3>
+<p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-light">Deep dives into the communities, traditions, and environments where our products are born.</p>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Featured Story -->
+<div class="col-span-12 lg:col-span-7 group cursor-pointer">
+<div class="relative h-[500px] rounded-2xl overflow-hidden mb-6">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="Artisan hands shaping clay on a potter's wheel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWnm8in7bJExfkdCSUdoDhynkNtm0dN63X8Ey3PV_oRxmP4hvJG2HcSSo_xUnm6K4xEEZQmt-p3bm_7n4VlZl04VwqmMmNG16bWAr0EZ9gkoGVKU_34FCJKyJTnnVHeVJjMi9CMSGBzpWfkgHlDh40YjBEidCPhbEhM9QkaUh8-iYiBAOpvdIuXz-QvX5arYM2Sq2Mbar2f9WmbM2_7hjhqBV_Gj4CgMPYGG0L_MVInN3BWctvK_jWwIecuT1A08q2qc23IJK37zM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 text-white">
+<span class="bg-primary text-[10px] font-bold px-3 py-1 rounded-full mb-4 inline-block">LONG READ</span>
+<h4 class="text-3xl font-bold mb-2 leading-tight">A Morning in Oaxaca: The Quiet Geometry of Clay</h4>
+<p class="text-slate-300 font-light mb-4 line-clamp-2">In the high valleys of southern Mexico, the tradition of Barro Negro pottery has survived for thousands of years through matrilineal wisdom...</p>
+<span class="flex items-center gap-2 font-bold text-sm">Read full story <span class="material-symbols-outlined text-sm">arrow_outward</span></span>
+</div>
+</div>
+</div>
+<!-- Side Stories -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-8">
+<div class="flex gap-6 group cursor-pointer">
+<div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Vibrant market in Morocco with colorful spices" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXVV9QTB7ImwdDYQu5LIe0y-oxTFZ6p1PLDDMI23TmHPFLFDR1nVKjBoIfxaT4YX_Pqe7waf8KO_BtPzAF6WcOb93eVLHJTyvamXU4DCjGm_mtLH5CPEkMogaOwkf0RMsBA4boc9Y_N_KvLhfyPpbrpDoYMtohBf9DFmVIKpT9BB6QPT7Hex12XvlkgTcgh7PruI3N_Ucb64hfZWTIAIhD1zo77d6F-MthP6EIkZlXd2bV4452tIMnY14nacY5UPV8kTwrLnnw8gI"/>
+</div>
+<div>
+<h5 class="font-bold text-lg mb-2 group-hover:text-primary transition-colors">Preserving the 1,000-Year-Old Stitch</h5>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-2 font-light">How remote villages are maintaining embroidery techniques once lost to time.</p>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">5 min read</span>
+</div>
+</div>
+<div class="flex gap-6 group cursor-pointer">
+<div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Sunlight hitting a woven basket texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOLta6jn5SO3azoTvfFPT2EeRv-VwF5RXMeP2YqDYwKsyrF-bMnJtyDqSETWrQF64xv4rD7TGhW3xcv8cBLYmggXTuF8-V7QBkV82o-4Df4zn_Ov4nvYlP2iX8CipmecOF6k0YAx1MGRRR0s-A9gLqYgYYCXHd5bw-q1iczf7K_zaoiQW0d3ycPDVPcWBjNtyLBROG3j_i88IGOHCpjucdwwsToXBE8avy950FhBTva1-YSEU9-B_Yxp4hbMn4K-YhTfbZwrb1NGo"/>
+</div>
+<div>
+<h5 class="font-bold text-lg mb-2 group-hover:text-primary transition-colors">Rhythms of the Loom: Sound of Craft</h5>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-2 font-light">The rhythmic clatter of the pedal-loom serves as the heartbeat of this Andean valley community.</p>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">8 min read</span>
+</div>
+</div>
+<div class="flex gap-6 group cursor-pointer">
+<div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Landscape of high mountains and remote village" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPqESNNxhWKG44HYOpardHue-VF2rce8IBFScw2YJAp8Hbgp9xij9cyQckUfDyfS_Pl45SMqkj6D_ectGWwdN4VXiCB_Cc2OJn4vJLTuQStbqUuNphR7KHLjzcAqkZURihuBL6ldg4stIxfoU7GxK6UGN2NvMF7ja75nuP3kox19oSNgTJ7kkqQyRBRisQqhefPywfhhX1Xdo-7vNFgFSOWEDqxqKbL6FSv3yMl9B2Nk83YrLw40cYfKzRBC6oVtFCt8HNgntarq8"/>
+</div>
+<div>
+<h5 class="font-bold text-lg mb-2 group-hover:text-primary transition-colors">Sustainable Dyeing: The Color of Rain</h5>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-2 font-light">Exploring how rainwater harvesting is revolutionizing traditional pigment production.</p>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">4 min read</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Discovery Map Entry -->
+<section class="py-24 max-w-7xl mx-auto px-6">
+<div class="bg-background-dark dark:bg-black rounded-[2rem] overflow-hidden flex flex-col lg:flex-row h-full lg:h-[600px] border border-white/5">
+<div class="lg:w-1/2 p-12 md:p-20 flex flex-col justify-center text-white">
+<h3 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight">Discover Origin <br/>Through Geography</h3>
+<p class="text-slate-400 text-lg mb-10 font-light leading-relaxed">
+                        Each piece in our collection is intrinsically tied to its environment. Use our interactive atlas to browse by region and discover the specific micro-climates that shape each artisan's materials.
+                    </p>
+<div>
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg font-bold flex items-center gap-3 transition-all">
+                            Explore the Atlas <span class="material-symbols-outlined">map</span>
+</button>
+</div>
+</div>
+<div class="lg:w-1/2 relative bg-primary/20 min-h-[400px]">
+<!-- Stylized Map Placeholder -->
+<div class="absolute inset-0 opacity-40 mix-blend-overlay">
+<img class="w-full h-full object-cover grayscale brightness-50" data-alt="Topographic map texture with elegant lines" data-location="World Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr4KxiGdIeiuVzieiFdQnJ4-kppF5PVaB0Y_9SeaLgj2rqXwAE3V7MKsIR1Zfe7qe5sYJpTzpuMBLpYujQM1myrwGm580n8V4gYEXDN96Hx3yq7HNq_jWtN0_1dwD_S7j_iiB7OswtK8AASB0upL8OKYNj7TBnh4zT0hlbPf4tBfmE7kBDTz0Xy6b8eyG1DAPPUe20k8vhf7Hhc202JMO0SAMyZKI0_NnSXkk1pR2N2b6Qs0lz6KFU9QKmKtRklqUwwd61sH_kdYs"/>
+</div>
+<!-- Animated Map Pins Simulation -->
+<div class="absolute top-1/4 left-1/3">
+<div class="relative">
+<span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping"></span>
+<div class="relative flex items-center justify-center size-4 bg-primary rounded-full shadow-lg"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 bg-white text-background-dark px-3 py-1 rounded text-[10px] font-bold whitespace-nowrap opacity-80 backdrop-blur-sm">MOROCCO</div>
+</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4">
+<div class="relative">
+<span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping"></span>
+<div class="relative flex items-center justify-center size-4 bg-primary rounded-full shadow-lg"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 bg-white text-background-dark px-3 py-1 rounded text-[10px] font-bold whitespace-nowrap opacity-80 backdrop-blur-sm">OAXACA</div>
+</div>
+</div>
+<div class="absolute top-1/2 right-1/3">
+<div class="relative">
+<span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping"></span>
+<div class="relative flex items-center justify-center size-4 bg-primary rounded-full shadow-lg"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 bg-white text-background-dark px-3 py-1 rounded text-[10px] font-bold whitespace-nowrap opacity-80 backdrop-blur-sm">BHUTAN</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Footer CTA -->
+<section class="border-t border-primary/10 py-24 bg-white dark:bg-background-dark/30">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<h3 class="text-3xl font-extrabold mb-4">The Journal of Slow Living</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-8 font-light">Receive bi-monthly stories, collection previews, and artisan interviews directly in your inbox.</p>
+<form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+<input class="flex-1 rounded-lg border-primary/20 bg-background-light dark:bg-white/5 focus:ring-primary focus:border-primary px-6 h-14" placeholder="Your email address" type="email"/>
+<button class="bg-primary text-white font-bold px-8 h-14 rounded-lg hover:bg-primary/90 transition-colors">Subscribe</button>
+</form>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-background-dark border-t border-primary/10 py-16">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12">
+<div class="col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-xl font-extrabold">Looma</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-light leading-relaxed mb-6">
+                    A curation of fine handcrafts from the world's most remote regions, supporting the preservation of cultural heritage and artisan autonomy.
+                </p>
+</div>
+<div>
+<h6 class="font-bold text-xs uppercase tracking-widest mb-6">Shop</h6>
+<ul class="flex flex-col gap-4 text-sm text-slate-500 dark:text-slate-400 font-light">
+<li><a class="hover:text-primary transition-colors" href="#">Textiles</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ceramics</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Home Decor</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Gift Cards</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold text-xs uppercase tracking-widest mb-6">Learn</h6>
+<ul class="flex flex-col gap-4 text-sm text-slate-500 dark:text-slate-400 font-light">
+<li><a class="hover:text-primary transition-colors" href="#">Our Mission</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Artisan Impact</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Journal</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold text-xs uppercase tracking-widest mb-6">Support</h6>
+<ul class="flex flex-col gap-4 text-sm text-slate-500 dark:text-slate-400 font-light">
+<li><a class="hover:text-primary transition-colors" href="#">Shipping</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold text-xs uppercase tracking-widest mb-6">Connect</h6>
+<div class="flex gap-4">
+<a class="size-8 flex items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+<a class="size-8 flex items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">share</span>
+</a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-primary/5 flex flex-col md:flex-row justify-between text-[10px] uppercase tracking-widest font-bold text-slate-400">
+<p>© 2024 Looma Heritage. All rights reserved.</p>
+<div class="flex gap-8 mt-4 md:mt-0">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

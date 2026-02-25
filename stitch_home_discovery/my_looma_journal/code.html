@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma Buyer Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header / User Greeting -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full border-2 border-primary p-0.5">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="Portrait of Alex, a smiling woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjDWgEooD6OlW3ML5Y7hJsuhwF8sqAdtKMqsBVRd0E6U0wJkw-_qvlleEdI75N0h0Eg0FQaxjmuPsH7b_VdxMjHC-KYFBgHMHQeKFoPoVKACZCvOkrBITlnFVQf1hdIbeG-vJuG99z6TKXanoAHf-SwBYWJHlxyT9leV9lG6qepf8a0FzMyK8EsaH9Fe9Deu3rXyzYaK_yzNzVH5V6HFrO8NxGP7l6UQSW_tAk_qdO6O2B0PGpKgjPUEOESCB-N9krMRs33JawxNU')"></div>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-primary font-bold">Good Morning</p>
+<h1 class="text-xl font-extrabold tracking-tight">Alex Rivera</h1>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">settings</span>
+</button>
+</header>
+<main class="flex-1 pb-24">
+<!-- My Followed Artisans Section -->
+<section class="mt-6">
+<div class="flex items-center justify-between px-6 mb-4">
+<h2 class="text-lg font-bold tracking-tight">My Followed Artisans</h2>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View All</a>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-5 px-6">
+<!-- Artisan 1 -->
+<div class="flex flex-col items-center gap-2 min-w-[72px]">
+<div class="relative">
+<div class="size-16 rounded-full border-2 border-primary bg-cover bg-center" data-alt="Female artisan smiling in her studio" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMxhFeoMQDOdlMwMIjBRVhfdS3g4L9YY0d5Vrxt0Xo5-xYP3UobkGGVP8hzG_28NV1Z297hdohIux7bReMmtom83OpN7w8oaQePrc43Z48QFRRTJEFPd55aoH7hNIarrZjsK9ST0nX8m6iUTNCFme7LeP-0u0Fe2JwGRDJomZYVnGTwJ2AkAQq4LRrWoisvZziaZNv39Nn0uD3yV7gnZEl_pJmB5PUGLAk49wCACLCQ2Pha6qUrcMhv62G9u5xsSqGEUumswob56o')"></div>
+<span class="absolute bottom-0 right-0 size-4 bg-primary rounded-full border-2 border-white dark:border-background-dark"></span>
+</div>
+<p class="text-xs font-medium text-center truncate w-full">Elena</p>
+</div>
+<!-- Artisan 2 -->
+<div class="flex flex-col items-center gap-2 min-w-[72px]">
+<div class="size-16 rounded-full border-2 border-transparent bg-cover bg-center grayscale" data-alt="Male ceramicist working with clay" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7AzrmZQ260ePu2RM-lQfzXOh0SQsJkbKBUknvih23AWckKjVmw2zZBTkwMHuHE0NLoUoNZYzar-v3c6Ft1DEABvLmKrmv5Kn2q_cz9djJ1U9mU8hpr7zzCUKLQ1MSImzJ7sBmcG6tYU4aENUC6nzPwp5PUbKgzslSbTJ57qmFes_vHPG0H8sA_-nneOF-Tr6tclUwqVvyL2X_eTLt7yHCormO0HZ5Fj2jb9SVoBCgpGCLL4AD5OuoceZtRWvmyInbBYrU2i7D9Uw')"></div>
+<p class="text-xs font-medium text-center truncate w-full">Mateo</p>
+</div>
+<!-- Artisan 3 -->
+<div class="flex flex-col items-center gap-2 min-w-[72px]">
+<div class="size-16 rounded-full border-2 border-primary bg-cover bg-center" data-alt="Female weaver wearing traditional textile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAo_RDN_q0E0fp4fJ28Bml1Paaw40wW_JdyT5gyfG0heanC6QtZBDDe7Xzsr1EnUlMHVY1GaMPQ-bR4vFdHiciF37OxzpQTJ0oPZ7ILUv9_PwtGn_vk72BqNhCXAXIGBSA8kPY9dPY-PAB5elgvAuHha0_PwXOMqz0-HJHEOxxzZRCwtMBVpuHz994Lmf3QwCvZxOo-aQZdfh_PX-0fKXFti1c5WsJAJsSb8xqd6KrGFhgjVr65Is-9mHLqLj9ce86H9pqau3mCFTA')"></div>
+<p class="text-xs font-medium text-center truncate w-full">Sofia</p>
+</div>
+<!-- Artisan 4 -->
+<div class="flex flex-col items-center gap-2 min-w-[72px]">
+<div class="size-16 rounded-full border-2 border-transparent bg-cover bg-center grayscale" data-alt="Male artisan in a workshop" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB01V-OlpkR4NRk2VBRMz8hPbBM_96P58sX96GvUYz6bJVvlzHuElx72xC32BW7Fi-Vj2BLi8JJlssDgReUh4yeqrECw4o5_Z8HrTt08Uy-k7SA3V-LSOJPOt4p4R9q2hds4oIeCr3PYIE2Z5ZFXDJuI46zfkZ94N67bUPnyTzCQcmgbEnyVDsoOVPIQ4bxM8ZBJNwueCL3aQ_6nu7aLSEXHNWrpZdUbydxDsHXcJLAiltWrwzJFHgICN1aTegAA0Wt3iewG37MQn0')"></div>
+<p class="text-xs font-medium text-center truncate w-full">Lucas</p>
+</div>
+<!-- Artisan 5 -->
+<div class="flex flex-col items-center gap-2 min-w-[72px]">
+<div class="size-16 rounded-full border-2 border-primary bg-cover bg-center" data-alt="Female artisan crafting jewelry" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCD0iMTMvrT0T9I837Cjb0EVHhUrjftUie2RGrMGFR68FYk9htDNFPfvr1pe3cFpAyUquCC414epcX3cv23QW12MNJEhjGq6P-dlVreaNuUZdfGxAmoLNHOtu8LyntzHGvm0ZaTanIq8Fi8OaQJ_WzOLZCXzFZVF_-4mgp1Hfjoo56km67Ord7CFLC6Bkm3gQuqzlDnJKgrgHAckFEaOi2PGus8WMQ7n7TmrPd8rl_ZNIrxgzzDHkCSGCyfqsQI7VRoE1r9h91LCkY')"></div>
+<p class="text-xs font-medium text-center truncate w-full">Amara</p>
+</div>
+</div>
+</section>
+<!-- Active Order Status Section -->
+<section class="mt-10 px-6">
+<h2 class="text-lg font-bold tracking-tight mb-4">Active Order Status</h2>
+<div class="bg-white dark:bg-slate-800/40 border border-primary/10 rounded-xl p-5 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="size-14 rounded-lg bg-cover bg-center" data-alt="Handcrafted blue woven wool rug" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwRJ_RQm-6E5kZZ736p_ikP0J0G8mbF94TqLVXaFgr73JtBcuXuYSJ9AbbTiz0l5f_cNtg_MiD7csC9M2MX6XbXFAjcZa7iRbZkyAiBamikI5dPNQRXzRRlDRO7VUkC_2iRns_6gSGS1r2p-Txac-OCcQDSH0EOoAEjo42sgBasn_Fac1lq5EZmnF2mV8AcJf4NYFxveIwSrxSkMZir4s-TWRNEHHC_cHs5GZDs4nrodkG368I-Tpz8yAuZUDx0lH-k5_ltJvhPZc')"></div>
+<div>
+<h3 class="font-bold text-sm">Oaxacan Indigo Rug</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Order #LO-88219</p>
+</div>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-primary/10 text-primary rounded-full uppercase tracking-tighter">Handcrafting</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-medium">
+<span>Current Stage: Loom Setting</span>
+<span class="text-primary">65% Complete</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%;"></div>
+</div>
+<p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 italic">
+                        "Sofia is currently hand-dyeing the final wool strands for your custom piece."
+                    </p>
+</div>
+<button class="w-full mt-5 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-all uppercase tracking-widest">
+                    Track Journey
+                </button>
+</div>
+</section>
+<!-- Saved Stories Gallery Grid -->
+<section class="mt-10 px-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold tracking-tight">Saved Stories</h2>
+<button class="p-1 rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined text-primary text-xl">grid_view</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Story Card 1 -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Close up of a weaver's hands at a loom" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0gT0eXxZSbM879AP2vFmErKFCO3jE9oaTx0XSBrPLeEpx_JRWA4dmfer9GoKJRNFdLt_CIx6cXf9DLociIUOcKS6yiIgByNKUEdWvhPmTT3eznYeelxtmf_6-bk1kNg8vU6mQq3VNo9Hb-DU6tLRnHXUItHFBJi3kOtoA2vvxipo7ZKP86DEg_MKAqEwUYtTm21UMFW5y1fB8uW0LlJHHYdghmUC6qw88hRwiPVow0QpoB-JzNPURHYNeatyhErsWHIFjBiASThI')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 p-4 w-full">
+<p class="text-[10px] uppercase font-bold text-primary mb-1">Tradition</p>
+<h3 class="text-white text-sm font-bold leading-tight">The Weaver’s Morning Ritual</h3>
+</div>
+<button class="absolute top-3 right-3 size-8 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg fill-current">bookmark</span>
+</button>
+</div>
+<!-- Story Card 2 -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Ceramic pots drying in the Mexican sun" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5FgMjg2ijKLKDq1qkCIzqotHmVI7dwkc0awi67wkDEonwIkPFLoa2FBBWxjMXZJEDeibaXBjDHDoc-XoB6jPmxjGeQ3coAOmGyjxoMThfm_fLHiYvMZFhKFaQLRtaByCSYtmzP_NT5uQN1H-hyirmOi5LltLtiMd8EioefBINz170WXb-omkPC6O5udqxKfYxwYte4qwJqDcU86f01vmA5PBi4Xdjur-ku0OZVO7SUGYWPoah53dYldBaA14XZw1N2w36IaFVMh4')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 p-4 w-full">
+<p class="text-[10px] uppercase font-bold text-primary mb-1">Process</p>
+<h3 class="text-white text-sm font-bold leading-tight">Sun-Kissed Clay Sourcing</h3>
+</div>
+<button class="absolute top-3 right-3 size-8 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg fill-current">bookmark</span>
+</button>
+</div>
+<!-- Story Card 3 -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Vibrant indigo blue dye in a wooden bowl" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTU5QJl61Am2lPnwb5y1F6NOOj_OK6iv9SEYS3siMg-KliO-CbioNbJRoJNV5yAxD2iaBtuLcKtVNXR0Uz7vm3i7oOSyCGRz0dYiCRfbwQ-qdxb9L587O4HdL7YuEdoRJ9Ki0FIVKWeju2s1J3off3QOedlwm7FlfMifN9NKOu1uaXhCul6_N6jtNN5hmt1yt6mvIDEJITYUaog7rzG77vlLu3oaZkFoh8sptj8uejBnCmS8xh7MPzJyFAGd0J0zkfOHTkIjrhl5U')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 p-4 w-full">
+<p class="text-[10px] uppercase font-bold text-primary mb-1">Materials</p>
+<h3 class="text-white text-sm font-bold leading-tight">The Indigo Harvest Secret</h3>
+</div>
+<button class="absolute top-3 right-3 size-8 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg fill-current">bookmark</span>
+</button>
+</div>
+<!-- Story Card 4 -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Bustling marketplace with textiles and pottery" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDUiSuOLAh7ohp3z13ztKwl6fBPXk7C66vFopgbTtE8Q0UpuLONpLrQryL9YTDsIAOT-YTaMWYr2E5QRODsDHy_flJy-BUTK1TbOcaV6hDNyWYShIcpwMe_gBRKOy8drvjl3On2HweV-14_31-euSf7ofIN38oiIOnDKBwlW7s9Oo9zaatHtyrrpL5D6GGrKZWFlVmQXqpxn9ylgWjurTeRCDv79eLc8eqPNRa1zH_wBTAvXMcCVKQhJj_q46MwAlGFTRNX7XjpXTs')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 p-4 w-full">
+<p class="text-[10px] uppercase font-bold text-primary mb-1">Community</p>
+<h3 class="text-white text-sm font-bold leading-tight">Walking the Oaxaca Square</h3>
+</div>
+<button class="absolute top-3 right-3 size-8 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg fill-current">bookmark</span>
+</button>
+</div>
+</div>
+</section>
+<!-- New From Favorites -->
+<section class="mt-10 px-6">
+<h2 class="text-lg font-bold tracking-tight mb-4">New From Your Favorites</h2>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar">
+<div class="min-w-[140px] space-y-2">
+<div class="aspect-square rounded-lg bg-cover bg-center" data-alt="Minimalist ceramic vase on a wooden table" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCj3tzjyO3hRm9ZybDFBK0kOGuU2Jyj1OFs_kNAFJcIFdG7sJLlgVZH3i8dzqXIOUXvb0VpOs5nwcH_k1QKqtRZbqAMlKZMyLmUGjF_xF0D7sD1HptyYL85ouDFDXnXBvi8Di6EnTIgnn8fBzW5nSU7Ir_wYO0b6Pzg-1x67SFFIzh5o3U-dWy7XA47FuRYg2Hl4GI1dO6NSMKLc6C-AeJ5k46fji-5QsyHOyPOnstM8ZeQd3DEW8MYbBfUVf4jVR-ZE0u_C6kQa9M')"></div>
+<p class="text-xs font-bold leading-tight">Sandstone Vase</p>
+<p class="text-[10px] text-primary font-bold">Mateo Ceramics</p>
+</div>
+<div class="min-w-[140px] space-y-2">
+<div class="aspect-square rounded-lg bg-cover bg-center" data-alt="Traditional patterned embroidery details" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6fGrv3KKn6bNSdO8TebKNVnZIEamEn1VkohVqPXN30uyAuodW3UPPUvLGVuwv8SMncYQRU9JV6_e9fw6lOqVHSvz2UpAUXsDLnezteQyEoYWAZYib6DJjFaFVlhmqNzpO-R89J2fDaBYjBaJNyDO6xa3RwMmfn_nQv9tYG4FyaNM2hzQrwbB7JKoBBweD3MY5HJAh3cEd2lLSO1FWdqYhUQu6ps-k5JkgkVI48A5RFdMjh-bjhWEtApHo3huj4J4wl_iIHDgcCRE')"></div>
+<p class="text-xs font-bold leading-tight">Embroidered Linen</p>
+<p class="text-[10px] text-primary font-bold">Elena's Studio</p>
+</div>
+<div class="min-w-[140px] space-y-2">
+<div class="aspect-square rounded-lg bg-cover bg-center" data-alt="Woven wicker storage basket" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuButFdNl392WTwSWplFfa23-U9YNyQRXRGLsj4I7pHfxtd_58v8DeewEGTpo7AfmXdmLThL7anebrCGX_6oyAiaiqsH_uRt-zh0QG7oovkBhav115DWr4XLQl9J_RIpfbLzv_hl6ciB8ibYjIbFjT1d9CgTVSkm7XppsmxcLPu-MM_zN5vPF4FXHJAjtb_nEgT8zhmE_aX6s8N1LaJdHDjK1D3iI3M44IdW9M3f7bBvwPDGMfELOXON5j55Hzlf5NZev1ZvqPKkj6Q')"></div>
+<p class="text-xs font-bold leading-tight">Willow Basket</p>
+<p class="text-[10px] text-primary font-bold">Amara Crafts</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-primary/10 px-6 py-3 z-50">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">home</span>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary uppercase tracking-tighter">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">search</span>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary uppercase tracking-tighter">Explore</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">shopping_bag</span>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-primary uppercase tracking-tighter">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1" href="#">
+<span class="material-symbols-outlined text-primary fill-current">person</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

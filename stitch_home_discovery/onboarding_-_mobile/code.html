@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma - Handcrafted Stories</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#cf5417",
+                "background-light": "#f8f6f6",
+                "background-dark": "#211611",
+              },
+              fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .vignette-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.8) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<!-- Main Container -->
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden">
+<!-- Background Image Container -->
+<div class="absolute inset-0 z-0 h-full w-full">
+<div class="h-full w-full bg-cover bg-center" data-alt="An artisan carefully weaving a traditional textile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3cPZ1TyMI39Y_LAxCLGZHi5mrTYDDUy4LpDXd6yVjfYaTVp6xeC-ZCEdlVQfofUjHDgpOTD_UXf_SDT49PkLDtW-uhWaIam1uH_5dD78NMGJ-tbcGTLOEDq3lg3DBf7guVxR_SEemhOJvEPcrbJ8O_B2IVnWS0nhdyCb-byoFevK_1mDVKoIWr_5nX2T0iNSbAA8JNrgaWgM7Q3A8C9u88bIXnQh1CfdKkCNhOvZtXd2MZwuTNlNin9fOC-2XxI20_mONPp4xVG0');">
+</div>
+<!-- Gradient Overlay for Contrast -->
+<div class="absolute inset-0 vignette-overlay z-10"></div>
+</div>
+<!-- Content Layer -->
+<div class="relative z-20 flex h-full min-h-screen flex-col justify-between px-6 pb-12 pt-16">
+<!-- Logo Section -->
+<div class="flex w-full justify-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-3xl font-extrabold tracking-[0.2em] text-white uppercase">Looma</span>
+</div>
+</div>
+<!-- Bottom Content (Onboarding Card) -->
+<div class="w-full space-y-8">
+<!-- Onboarding Text -->
+<div class="space-y-4 text-center">
+<h1 class="text-4xl md:text-5xl font-bold text-white leading-tight tracking-tight">
+                        Handcrafted stories, delivered to your door.
+                    </h1>
+<p class="text-lg font-light text-slate-200/90 max-w-sm mx-auto leading-relaxed">
+                        Discover unique, authentic products sourced directly from the world's most remote regions.
+                    </p>
+</div>
+<!-- Glass Card for Actions -->
+<div class="glass-panel rounded-xl p-8 space-y-4">
+<!-- Get Started Button -->
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded-lg transition-all duration-300 shadow-lg flex items-center justify-center gap-2 group">
+<span class="text-lg">Get Started</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Auth Link -->
+<div class="pt-2 text-center">
+<p class="text-white/80 text-sm font-medium">
+                            Already have an account? 
+                            <a class="text-white underline underline-offset-4 decoration-primary/50 hover:text-primary transition-colors" href="#">Log in</a>
+</p>
+</div>
+<!-- Step Indicators -->
+<div class="flex justify-center gap-2 pt-4">
+<div class="h-1 w-8 rounded-full bg-primary"></div>
+<div class="h-1 w-8 rounded-full bg-white/30"></div>
+<div class="h-1 w-8 rounded-full bg-white/30"></div>
+</div>
+</div>
+<!-- Subtle Footer Accent -->
+<div class="flex justify-center items-center gap-6 opacity-60">
+<div class="flex items-center gap-1 text-[10px] text-white uppercase tracking-[0.15em]">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+                        Ethically Sourced
+                    </div>
+<div class="w-1 h-1 rounded-full bg-white/30"></div>
+<div class="flex items-center gap-1 text-[10px] text-white uppercase tracking-[0.15em]">
+<span class="material-symbols-outlined text-sm" data-icon="volunteer_activism">volunteer_activism</span>
+                        Fair Trade
+                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Decoration (Optional subtle texture) -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[1] opacity-10 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')]"></div>
+</body></html>

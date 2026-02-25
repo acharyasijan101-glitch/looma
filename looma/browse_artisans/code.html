@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma - South Asian Artisans</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center justify-between px-4 h-16 max-w-screen-xl mx-auto">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 font-display">South Asian Artisans</h1>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">tune</span>
+</button>
+</div>
+<!-- Category Tabs -->
+<div class="flex overflow-x-auto no-scrollbar px-4 gap-6 border-t border-primary/5">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary py-3 shrink-0" href="#">
+<span class="text-sm font-bold text-primary tracking-wide">All</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent py-3 shrink-0 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="text-sm font-semibold tracking-wide">Ceramics</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent py-3 shrink-0 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="text-sm font-semibold tracking-wide">Textiles</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent py-3 shrink-0 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="text-sm font-semibold tracking-wide">Woodwork</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent py-3 shrink-0 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="text-sm font-semibold tracking-wide">Metalware</span>
+</a>
+</div>
+</header>
+<!-- Main Content: Product Grid -->
+<main class="max-w-screen-xl mx-auto p-4 mb-24">
+<div class="grid grid-cols-2 gap-x-4 gap-y-8">
+<!-- Product Card 1 -->
+<div class="group relative flex flex-col gap-3">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<img alt="Hand-painted Terracotta Vase" class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105" data-alt="Close up of an orange terracotta vase with intricate patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ-ScZa9gpH0Er6aLYFoAVUGWt7zHcIT6l9kJnGSQPP_bKMbV3lf3u50hmwPYDZnvXrOCrA5tuvXFQ6KFTp1D9PQQEpYPqERz4qH3AFeT6nPWJv8BoPLLrjCNGY1JkcSFoZdkdJPj1z8CggDOfJZ3hGNPGS9pBFdI656POZKpQq6syJPjUC_CdtV4LDp8Yqo2TF0IEgye6-zlgMrviosfQTmUn7lFMXD2muNUH9KitAicQwTZ4i0cqFkw2JIGoRU2jJuElcPgteK4"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col px-1">
+<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">Terracotta Vase</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jaipur Collective • Rajasthan</p>
+<p class="text-sm font-extrabold text-primary mt-1.5">$45.00</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative flex flex-col gap-3">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<img alt="Indigo Khadi Throw" class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105" data-alt="Rich blue indigo handwoven textile throw folded neatly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhuyIJRoIRcaZdAf86Kuocwdf12S3bE0OUZbpRae3qZe9r2EZVeLxDCiCQEdvq3Pg_OC5fYopas55ToeyK9iWJHXd0Zb6HzOS0S1nuUxydndEkEzalffHmk3UaeVxB2dRz-PTDNuxtpXAu3sx12rz6RcdaaBZR4EoJBEQ8AkD4mpYAn-DlEAT_iDxxlstsLmn9_8SD_itpwJCmf22GBphVs1ObJBQxf85WFIz3f5MKi6Wm8_N5sINq4AWK0aFWJTagcfDaifgyLX8"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col px-1">
+<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">Indigo Khadi Throw</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">West Bengal Artisans • Bengal</p>
+<p class="text-sm font-extrabold text-primary mt-1.5">$82.00</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative flex flex-col gap-3">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<img alt="Brass Tiffin Box" class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105" data-alt="Traditional polished brass three-tier tiffin lunch box" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfnTXQtxWhl1nMDOAPyDMgbChfHdewqkbNe0FxKW57svQjBj6Axy5rVDd4kG4BU8TfJS9knL_5Y2QAf_6Y8fe1BvZ5crTgxFMMZkFD8z4P7Q4CENFh-Np4ld09on2S2YXkwQL3wP0JTi6CfMoqpYgFN7swoCpjqGKtUUifXKf7PdOSCh-6AAsjVOWY21vZ_Bte6UADMYrveaeJnyHPL7MfQ2_4EYgUnm4DkrwzK4_BaiuFz6KvGeKtgjrHj5mUGtfgi6PDJC-CNWA"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col px-1">
+<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">Brass Tiffin Box</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Maharashtra Metals • Pune</p>
+<p class="text-sm font-extrabold text-primary mt-1.5">$60.00</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group relative flex flex-col gap-3">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<img alt="Teak Carved Bowl" class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105" data-alt="Dark teak wood bowl with hand-carved floral patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3T4mnnInGX-3XvPbTvtCADkFsk-FHnalsZFe0uyKlgRdfOHky7oXBEau0yQ5eShtKPPldZeF4DQP9JmKiKMHoPm_Ys16R_jx5mzJJWNrEZNk_EAzwmWNOMjyNoRA60k5WslDFWA7SrS0_-RJC_LrXFiHhsdtZ70UftBO5cSgllQB_XujMtVN33mcMHdbiOQAm38ww6uB-Zew0gfUAGkp21Bbx6OS4pMah65H1ZIepxtGCHo-wwxL9VSdKg88zdnq8oi2YE0aV3bc"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col px-1">
+<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">Teak Carved Bowl</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kerala Woodworkers • Kochi</p>
+<p class="text-sm font-extrabold text-primary mt-1.5">$55.00</p>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group relative flex flex-col gap-3">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<img alt="Handwoven Rug" class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105" data-alt="Detailed view of a hand-knotted colorful wool rug" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx9kdS1zMT6i1clvP0EMvSNkhsH4hPF2HnFMAIuEoL-kMvzfcU6zsOMyeJjOzl9bYacyJZEi03W-m9C_rKyqAFhI74WAeDurwUp_wGrN9uY5RamIUCGGytrGIe16BcaPFfE79R3ghmbNXYIDPFn4UOzjRB5PMyh6YG2JbaRKH8qRwc_uSv6F627_AVYca-YJIFOd37ocieyIgZJl8BgZTk8vxdnHJ45b0-WYFMGUY5OwvKHjPt1NalDDNxkUP9HF0SbxSYiyBnRJY"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col px-1">
+<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">Kashmiri Wool Rug</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Srinagar Weaves • Kashmir</p>
+<p class="text-sm font-extrabold text-primary mt-1.5">$240.00</p>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group relative flex flex-col gap-3">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<img alt="Copper Pitcher" class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105" data-alt="Elegant hammered copper water pitcher with handle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhnAoOlHyYr7c09C1hEhg0iFZqLiHrCh3HIWrcsB2IQZ_KQhAyaWa9K3gyxVnNE5U5RUwyEh_a9mgKOaIPXCq13pjjPLP3QaeQwx6UBLUpg8V6eQR1oz2xgj2FzRs4ONdS9q6jsZMZ5jgx93fQe-VX3azPXcVfdFr-kTXzNlXHK4m2RLL38Mh3VOwzYxJxodwl8xpFFDUdZg4P8JZcBLbSZ2eEbO5YM-W6PkQ5Z5P1iA603L6-gyCuPB6ipcrV48cj_W9_OOQJBlg"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col px-1">
+<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">Hammered Copper Pitcher</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Varanasi Metals • UP</p>
+<p class="text-sm font-extrabold text-primary mt-1.5">$75.00</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-lg border-t border-primary/10 px-6 pb-6 pt-3">
+<div class="flex items-center justify-between max-w-screen-xl mx-auto">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">home</span>
+<span class="text-[10px] font-bold tracking-wider text-slate-400 group-hover:text-primary uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">grid_view</span>
+<span class="text-[10px] font-bold tracking-wider text-primary uppercase">Browse</span>
+</a>
+<a class="flex flex-col items-center gap-1 group relative" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">shopping_bag</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-white">2</span>
+<span class="text-[10px] font-bold tracking-wider text-slate-400 group-hover:text-primary uppercase">Basket</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">person</span>
+<span class="text-[10px] font-bold tracking-wider text-slate-400 group-hover:text-primary uppercase">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma Artisan Manager - Add Product</title>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cf5417;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-4 flex items-center justify-between">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">close</span>
+</button>
+<div class="text-center">
+<h1 class="text-lg font-bold tracking-tight text-primary uppercase">Looma</h1>
+<p class="text-[10px] font-medium tracking-widest text-slate-500 uppercase">Artisan Studio</p>
+</div>
+<button class="text-primary font-bold text-sm px-4 py-2 rounded-full border border-primary/20 hover:bg-primary/5">
+            Draft
+        </button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-4 py-6 max-w-md mx-auto w-full space-y-8 pb-32">
+<!-- Welcome Title -->
+<section>
+<h2 class="text-2xl font-extrabold tracking-tight">New Creation</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Share your craft with the world.</p>
+</section>
+<!-- Media Upload Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-400">Media</h3>
+<span class="text-[10px] text-primary font-bold bg-primary/10 px-2 py-0.5 rounded">High Quality Required</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<!-- Main Upload Box -->
+<div class="col-span-3 aspect-video rounded-xl border-2 border-dashed border-primary/30 bg-primary/5 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/10 transition-all group">
+<span class="material-symbols-outlined text-4xl text-primary mb-2 group-hover:scale-110 transition-transform">add_a_photo</span>
+<p class="text-xs font-bold text-primary">Upload Photos &amp; Videos</p>
+<p class="text-[10px] text-slate-400 mt-1">Max 15MB per file</p>
+</div>
+<!-- Previews (Mockups) -->
+<div class="aspect-square rounded-lg bg-slate-200 dark:bg-slate-800 overflow-hidden relative group">
+<img class="w-full h-full object-cover opacity-80" data-alt="Close up of hand-carved pottery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7VzkpzcHPlfwwovkPHyzNZYSD7_50R6xZ-ekp1U52CrxNkMW00CSRpUbQXSwQJKEFqMRr_xQoI5MAXdcIYOijJAnPuUj9WHoOcLZ7Mt3LxZ2pCblPpPdJex1cqQnXJiW5Bso4VNnt36R_5ENqvfzJQDZno2-R80INZ1nn_WDVBRaBdR0IMVqbQ7AgxxTNrLtHhacVCEnTZNo3s8CA76SCG0Z2HDZrHTplW1Do0fGxp_5-b4uDGSh3jn6H98ZL2VRZvZxs_POJ0q8"/>
+<button class="absolute top-1 right-1 bg-black/50 rounded-full p-1 scale-75">
+<span class="material-symbols-outlined text-white text-xs">close</span>
+</button>
+</div>
+<div class="aspect-square rounded-lg bg-slate-200 dark:bg-slate-800 border-2 border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary/40">image</span>
+</div>
+<div class="aspect-square rounded-lg bg-slate-200 dark:bg-slate-800 border-2 border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary/40">videocam</span>
+</div>
+</div>
+</section>
+<!-- Product Essentials Form -->
+<section class="space-y-5">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-400">Product Essentials</h3>
+<div class="space-y-4">
+<!-- Name -->
+<label class="block">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">Product Name</span>
+<input class="mt-1 block w-full rounded-lg border-primary/10 bg-white dark:bg-slate-900 focus:border-primary focus:ring focus:ring-primary/20 text-base py-3 px-4 transition-all" placeholder="e.g. Hand-carved Obsidian Bowl" type="text"/>
+</label>
+<div class="grid grid-cols-2 gap-4">
+<!-- Price -->
+<label class="block">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">Price (USD)</span>
+<div class="relative mt-1">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+<input class="block w-full rounded-lg border-primary/10 bg-white dark:bg-slate-900 focus:border-primary focus:ring focus:ring-primary/20 text-base py-3 pl-8 pr-4 transition-all" placeholder="0.00" type="number"/>
+</div>
+</label>
+<!-- Region -->
+<label class="block">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">Region</span>
+<div class="relative mt-1">
+<select class="block w-full rounded-lg border-primary/10 bg-white dark:bg-slate-900 focus:border-primary focus:ring focus:ring-primary/20 text-base py-3 px-4 appearance-none transition-all">
+<option>Oaxaca</option>
+<option>Tuscany</option>
+<option>Kyoto</option>
+<option>Atlas Mountains</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</label>
+</div>
+<!-- Description -->
+<label class="block">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">Technical Description</span>
+<textarea class="mt-1 block w-full rounded-lg border-primary/10 bg-white dark:bg-slate-900 focus:border-primary focus:ring focus:ring-primary/20 text-base py-3 px-4 transition-all" placeholder="Materials, dimensions, and care instructions..." rows="3"></textarea>
+</label>
+</div>
+</section>
+<!-- Artisan Story Section -->
+<section class="space-y-4 bg-primary/5 p-5 rounded-xl border border-primary/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_stories</span>
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary">Artisan Story</h3>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">
+                "Each piece tells a story of the soil it was born from and the hands that shaped it."
+            </p>
+<label class="block">
+<textarea class="mt-2 block w-full rounded-lg border-primary/10 bg-white/50 dark:bg-slate-900/50 focus:border-primary focus:ring focus:ring-primary/20 text-base py-3 px-4 transition-all italic" placeholder="Tell us about the inspiration behind this piece. What makes it unique to your heritage?" rows="4"></textarea>
+</label>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 inset-x-0 bg-white dark:bg-slate-900 border-t border-primary/10 px-4 pt-4 pb-8 flex flex-col gap-3 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span>Publish Product</span>
+<span class="material-symbols-outlined text-xl">send</span>
+</button>
+<!-- Navigation Simulation -->
+<div class="flex justify-around items-center pt-2">
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Inventory</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">add_circle</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Add New</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Insights</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</a>
+</div>
+</footer>
+</body></html>

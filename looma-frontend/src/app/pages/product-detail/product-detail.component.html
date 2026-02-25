@@ -1,0 +1,141 @@
+<div class="min-h-screen bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="flex items-center justify-center min-h-screen">
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto"></div>
+      <p class="mt-4 text-slate-500">Loading product...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="flex items-center justify-center min-h-screen">
+    <div class="text-center">
+      <p class="text-red-500">{{ error }}</p>
+      <button (click)="router.navigate(['/'])" class="mt-4 px-6 py-2 bg-primary text-white rounded-lg">
+        Go Home
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Content -->
+  <div *ngIf="product && !loading">
+    <!-- Immersive Hero Header -->
+    <header class="relative h-screen w-full overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 hover:scale-105"
+           [style.background-image]="'linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%), url(' + (product.imageUrl || 'https://via.placeholder.com/1920x1080') + ')'">
+      </div>
+      <div class="relative h-full flex flex-col justify-end p-8 md:p-16 lg:p-24 max-w-7xl mx-auto w-full">
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white text-xs font-semibold tracking-widest uppercase">
+            {{ product.category || 'Heritage Collection' }}
+          </span>
+          <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-none tracking-tighter">
+            {{ product.name }}
+          </h1>
+          <p class="text-xl md:text-2xl text-white/90 font-light flex items-center gap-4">
+            ${{ product.price?.toFixed(2) }} USD
+            <span class="h-px w-12 bg-white/50"></span>
+            <span class="text-sm font-medium uppercase tracking-widest">Handcrafted to Order</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Storytelling Section -->
+    <section class="py-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="order-2 md:order-1 space-y-8">
+          <div class="space-y-2">
+            <h4 class="text-primary font-bold tracking-[0.2em] uppercase text-sm">The Story</h4>
+            <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">The Hands Behind the Craft</h2>
+          </div>
+          <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 font-light leading-relaxed">
+            {{ product.description || 'Each piece is handcrafted using techniques passed down through generations, honoring the earth from which it came.' }}
+          </p>
+          <div *ngIf="product.artisan" class="flex items-center gap-4 py-4 cursor-pointer" (click)="goToArtisan()">
+            <div class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+              <img *ngIf="product.artisan.profileImageUrl" [src]="product.artisan.profileImageUrl" alt="Artisan" class="w-full h-full object-cover">
+              <span *ngIf="!product.artisan.profileImageUrl" class="material-symbols-outlined text-primary text-3xl">brush</span>
+            </div>
+            <div>
+              <p class="font-bold text-lg">{{ product.artisan.name }}</p>
+              <p class="text-sm text-slate-500">{{ product.artisan.specialty || 'Master Artisan' }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 md:order-2">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+            <img [src]="product.imageUrl || 'https://via.placeholder.com/800x1000'" 
+                 [alt]="product.name" 
+                 class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticity & Provenance Grid -->
+    <section class="bg-primary/5 py-24 px-6 md:px-12 lg:px-24">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 space-y-4">
+          <h2 class="text-3xl md:text-4xl font-extrabold">Authenticity & Heritage</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Tracing the lineage of every piece back to its original source.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Verified Seal -->
+          <div class="bg-white dark:bg-background-dark p-10 rounded-xl border border-primary/10 shadow-sm flex flex-col items-center text-center space-y-6 transition-all hover:shadow-md">
+            <div class="text-primary h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-4xl">verified</span>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold">Verified Authentic</h3>
+              <p class="text-sm text-slate-500">Certified Looma Original with unique serial engraving.</p>
+            </div>
+          </div>
+          <!-- Origin -->
+          <div class="bg-white dark:bg-background-dark p-10 rounded-xl border border-primary/10 shadow-sm flex flex-col items-center text-center space-y-6 transition-all hover:shadow-md">
+            <div class="text-primary h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-4xl">location_on</span>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold">Origin Village</h3>
+              <p class="text-sm text-slate-500">{{ product.artisan?.location || 'Handcrafted with care' }}</p>
+            </div>
+          </div>
+          <!-- GI Tagging -->
+          <div class="bg-white dark:bg-background-dark p-10 rounded-xl border border-primary/10 shadow-sm flex flex-col items-center text-center space-y-6 transition-all hover:shadow-md">
+            <div class="text-primary h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-4xl">workspace_premium</span>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold">GI Tagged</h3>
+              <p class="text-sm text-slate-500">Official Geographical Indication status certificate included.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Bottom Purchase Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 p-4 md:p-6 flex items-center justify-center">
+      <div class="max-w-7xl w-full flex items-center justify-between gap-8">
+        <div class="hidden md:flex flex-col">
+          <p class="text-xs font-bold uppercase tracking-widest text-primary">Limited Edition</p>
+          <p class="font-bold text-lg">{{ product.name }}</p>
+        </div>
+        <div class="flex items-center gap-6 w-full md:w-auto">
+          <div class="hidden sm:block text-right">
+            <p class="text-xl font-bold">${{ product.price?.toFixed(2) }}</p>
+            <p class="text-xs text-slate-500">Free International Shipping</p>
+          </div>
+          <button 
+            (click)="addToCart()" 
+            [disabled]="addingToCart"
+            class="flex-1 md:flex-none bg-primary hover:bg-primary/90 text-white font-bold py-4 px-12 rounded-lg transition-all active:scale-95 shadow-lg shadow-primary/20 flex items-center justify-center gap-3 disabled:opacity-50">
+            <span class="material-symbols-outlined">shopping_basket</span>
+            {{ addingToCart ? 'Adding...' : 'Add to Basket' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | Looma</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .form-input:focus {
+            border-color: #cf5417;
+            ring-color: #cf5417;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<svg class="w-8 h-8" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-xl font-extrabold tracking-tight">Looma</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Sustainability</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<!-- Breadcrumbs -->
+<nav class="flex items-center space-x-2 text-sm text-slate-500 dark:text-slate-400 mb-8">
+<a class="hover:text-primary" href="#">Cart</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="font-semibold text-slate-900 dark:text-slate-100">Checkout</span>
+<span class="material-symbols-outlined text-xs text-slate-300">chevron_right</span>
+<span class="text-slate-300">Confirmation</span>
+</nav>
+<div class="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+<!-- Left Column: Checkout Form -->
+<div class="lg:col-span-7 space-y-10">
+<!-- Shipping Information -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white text-sm font-bold">1</span>
+<h2 class="text-2xl font-bold tracking-tight">Shipping Information</h2>
+</div>
+<div class="grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
+<div class="sm:col-span-1">
+<label class="block text-sm font-medium mb-1.5" for="first-name">First Name</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3" id="first-name" placeholder="e.g. Jane" type="text"/>
+</div>
+<div class="sm:col-span-1">
+<label class="block text-sm font-medium mb-1.5" for="last-name">Last Name</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3" id="last-name" placeholder="e.g. Doe" type="text"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium mb-1.5" for="address">Street Address</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3" id="address" placeholder="123 Earthy Lane" type="text"/>
+</div>
+<div class="sm:col-span-1">
+<label class="block text-sm font-medium mb-1.5" for="city">City</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3" id="city" placeholder="San Francisco" type="text"/>
+</div>
+<div class="sm:col-span-1">
+<label class="block text-sm font-medium mb-1.5" for="zip">Zip Code</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3" id="zip" placeholder="94103" type="text"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium mb-1.5" for="phone">Phone Number</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3" id="phone" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</section>
+<hr class="border-slate-200 dark:border-zinc-800"/>
+<!-- Shipping Method -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white text-sm font-bold">2</span>
+<h2 class="text-2xl font-bold tracking-tight">Shipping Method</h2>
+</div>
+<div class="space-y-4">
+<label class="relative flex cursor-pointer rounded-xl border border-primary bg-primary/5 p-4 focus:outline-none">
+<input checked="" class="mt-1 h-4 w-4 text-primary border-slate-300 focus:ring-primary" name="shipping-method" type="radio" value="standard"/>
+<div class="ml-4 flex flex-col">
+<span class="block text-sm font-bold text-slate-900 dark:text-slate-100">Standard Eco-Shipping</span>
+<span class="mt-1 flex items-center text-sm text-slate-500 dark:text-slate-400">Arrives in 5-7 business days</span>
+</div>
+<span class="ml-auto text-sm font-bold text-slate-900 dark:text-slate-100">Free</span>
+</label>
+<label class="relative flex cursor-pointer rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 focus:outline-none hover:border-primary/50 transition-colors">
+<input class="mt-1 h-4 w-4 text-primary border-slate-300 focus:ring-primary" name="shipping-method" type="radio" value="express"/>
+<div class="ml-4 flex flex-col">
+<span class="block text-sm font-bold text-slate-900 dark:text-slate-100">Express Delivery</span>
+<span class="mt-1 flex items-center text-sm text-slate-500 dark:text-slate-400">Arrives in 1-2 business days</span>
+</div>
+<span class="ml-auto text-sm font-bold text-slate-900 dark:text-slate-100">$15.00</span>
+</label>
+</div>
+</section>
+<hr class="border-slate-200 dark:border-zinc-800"/>
+<!-- Payment Details -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white text-sm font-bold">3</span>
+<h2 class="text-2xl font-bold tracking-tight">Payment Details</h2>
+</div>
+<div class="bg-slate-50 dark:bg-zinc-900/50 p-6 rounded-xl border border-slate-200 dark:border-zinc-800">
+<div class="flex items-center justify-between mb-6">
+<div class="flex gap-2">
+<div class="h-8 w-12 bg-white dark:bg-zinc-800 rounded border border-slate-200 dark:border-zinc-700 flex items-center justify-center overflow-hidden">
+<img class="h-3 object-contain" data-alt="Visa logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVDYdV26P6Rpz9GKVhTHFJM5PurV9J5kZypJlBKGMqr-Bd7vpDUTm12Nml6ObEHy8xkFxOke1fXFI6jTciG2Y24SolyX46jUFxYOW437xcSEtRp-so60hkWRMS7t6k7jNQmujFTwwTfd4iYvfAPF91iP_XKhqHDfMXkaIwv3fZFv-DlbhDcHdN2WSDjlJ_auF1lhUXUjraDGz7VcK2yOpkDrnS7zYSF6QLYtwbND-Z7jDdCX2IC91duEzYaWrBjXyHJ1uM0UXDZ6M"/>
+</div>
+<div class="h-8 w-12 bg-white dark:bg-zinc-800 rounded border border-slate-200 dark:border-zinc-700 flex items-center justify-center overflow-hidden">
+<img class="h-5 object-contain" data-alt="Mastercard logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNZ846kPntbQh_Elcw8EwvClvqfTIKCnIpwRddn6SbVBTvK4bwJOv3OKRXQjhuhy-7HC-vhCoIGveRDdiF5yy4SiidqVodriAfQL0fAtFzNlJo6b9x_YBIe6eTi5c7k-FHAVhNzmGdk2dRQQqP4nRtrkgWaWnna0evLyuv-bncpOySU8Iuu0dzYSmK4_kZ4GzBmis5TY2U1ZKaRs2HqD5NbVgqjCy2Uu9FgZ3hEWPQC6pnEHrlUza0BIVktlKruj1rPIU2HIqHaFk"/>
+</div>
+</div>
+<div class="flex items-center text-xs text-slate-500 uppercase tracking-widest font-bold">
+<span class="material-symbols-outlined text-sm mr-1">lock</span>
+                                Encrypted Secure Payment
+                            </div>
+</div>
+<div class="grid grid-cols-1 gap-y-6 sm:grid-cols-4 sm:gap-x-4">
+<div class="sm:col-span-4">
+<label class="block text-sm font-medium mb-1.5" for="card-number">Card Number</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3 pr-10" id="card-number" placeholder="0000 0000 0000 0000" type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">credit_card</span>
+</div>
+</div>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium mb-1.5" for="expiration-date">Expiration Date</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3" id="expiration-date" placeholder="MM / YY" type="text"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium mb-1.5" for="cvv">CVV</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-primary focus:border-primary transition-all p-3 pr-10" id="cvv" placeholder="123" type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">help_outline</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="pt-6">
+<button class="w-full md:w-auto px-12 py-4 bg-primary text-white rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+                        Complete Purchase
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="mt-4 text-xs text-center md:text-left text-slate-500">By clicking "Complete Purchase", you agree to Looma's Terms of Service and Privacy Policy.</p>
+</div>
+</div>
+<!-- Right Column: Sticky Order Summary -->
+<aside class="mt-16 lg:mt-0 lg:col-span-5">
+<div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-6 shadow-sm sticky top-24">
+<h3 class="text-xl font-bold mb-6">Order Summary</h3>
+<ul class="divide-y divide-slate-100 dark:divide-zinc-800">
+<li class="flex py-4">
+<div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-zinc-800">
+<img class="h-full w-full object-cover object-center" data-alt="Natural cotton bedding set in earthy tone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDgLyZj7vmr7HdRzFCXCt1bXlWY0U0jLoiVpYfSpMxuQ8rn1LZ288PAhwUlknAgZgUnQOI34PEE7Xjy0YWNKEzZHXcS1rPQyqu9skiC83hNyiDDe4wMIQdfl-kbEDo9SF0q4qjrwT8aFhpEaNbNSJ4VMcxIa-oM-EzZkoArQTjmhOrkaTU27z24PupRtMGr8ERNOZocEjD6VJNc59-yc2LejmWV4t4A01V0_FVqdkfWekosupHaOdPQ_fta-ghSNHt54zEOz2v_X8"/>
+</div>
+<div class="ml-4 flex flex-1 flex-col">
+<div>
+<div class="flex justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+<h4 class="truncate max-w-[150px]">Linen Duvet Set</h4>
+<p class="ml-4">$189.00</p>
+</div>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Terracotta / King</p>
+</div>
+<div class="flex flex-1 items-end justify-between text-xs">
+<p class="text-slate-500">Qty 1</p>
+</div>
+</div>
+</li>
+<li class="flex py-4">
+<div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-zinc-800">
+<img class="h-full w-full object-cover object-center" data-alt="Two premium weighted pillow cases" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpVTqSGTrAkY3XnjtKjyhhInKZteZYt2291Sa2VWJ7EN53JGpY-nDFTDFQ8qHjm7oLveQggPmagkBwyW-vL09XN0PUEZW8bWWy5ioTLxcDHNvGn1vRjC0fmYTMfUmKSR6fFydq7RwSlag_a35Yx84zzuiov5UKVCJl0JOXq3dzGptxAlRVsZomAfROonPCRzAquGOKBi3R_nNHJl_WyR5TTsXN0iSZu9gEAR95Sa6iCtYxKHlx4l5kTNs0fzQQeXoZULPRzH9HLD0"/>
+</div>
+<div class="ml-4 flex flex-1 flex-col">
+<div>
+<div class="flex justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+<h4 class="truncate max-w-[150px]">Standard Pillows</h4>
+<p class="ml-4">$65.00</p>
+</div>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Cotton / Set of 2</p>
+</div>
+<div class="flex flex-1 items-end justify-between text-xs">
+<p class="text-slate-500">Qty 1</p>
+</div>
+</div>
+</li>
+</ul>
+<div class="mt-6">
+<div class="flex items-center gap-2">
+<input class="flex-1 rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm p-2.5" placeholder="Promo code" type="text"/>
+<button class="px-4 py-2.5 bg-slate-100 dark:bg-zinc-800 font-bold text-sm rounded-lg hover:bg-slate-200 transition-colors">Apply</button>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex items-center justify-between text-sm">
+<p class="text-slate-500 dark:text-slate-400">Subtotal</p>
+<p class="font-medium">$254.00</p>
+</div>
+<div class="flex items-center justify-between text-sm">
+<p class="text-slate-500 dark:text-slate-400">Shipping</p>
+<p class="font-medium text-green-600">Free</p>
+</div>
+<div class="flex items-center justify-between text-sm">
+<p class="text-slate-500 dark:text-slate-400">Estimated Tax</p>
+<p class="font-medium">$20.32</p>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xl font-extrabold tracking-tight">
+<p>Total</p>
+<p class="text-primary">$274.32</p>
+</div>
+</div>
+<div class="mt-8 p-4 bg-background-light dark:bg-zinc-800/50 rounded-xl border border-slate-200/50 dark:border-zinc-700/50">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<h5 class="text-xs font-bold uppercase tracking-wider">The Looma Guarantee</h5>
+<p class="text-xs text-slate-500 mt-1">365-night sleep trial, free returns, and lifetime warranty on all our products.</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<footer class="mt-20 border-t border-slate-200 dark:border-zinc-800 py-12 bg-white dark:bg-zinc-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3 opacity-50">
+<div class="text-slate-900 dark:text-slate-100">
+<svg class="w-6 h-6" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-lg font-bold tracking-tight">Looma</span>
+</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs font-medium text-slate-500">
+<a class="hover:text-primary" href="#">Returns Policy</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms &amp; Conditions</a>
+<a class="hover:text-primary" href="#">Contact Support</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-300">shield</span>
+<span class="material-symbols-outlined text-slate-300">lock</span>
+<span class="material-symbols-outlined text-slate-300">verified</span>
+</div>
+</div>
+</footer>
+</body></html>

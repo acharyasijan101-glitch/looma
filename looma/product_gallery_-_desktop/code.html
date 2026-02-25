@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Handcrafted Terracotta - Artisan Ceramics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-3xl group-hover:rotate-12 transition-transform">grid_view</span>
+<span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Artisan<span class="text-primary text-slate-900 dark:text-white">Ceramics</span></span>
+</a>
+<nav class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Heritage</a>
+<a class="hover:text-primary transition-colors" href="#">The Kiln</a>
+<a class="hover:text-primary transition-colors" href="#">Collection</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGbhAirTEA2Lgx32RF8FkzEPdDW4NmGcauKd4L0G3a6kMcW_Zo6XfR77w1h2MpCxQrYxWIvrYhZwFckRdx7-9PUkPCo0R-3lcicIkItmAxEJ58cNJSLswmV1odcwJhmK82_kT8UKE2LmKrIXPDnyPk6Ig-UmeY9maU8u_OzojuhXDml8EydEeAkzOPPPXPosvvE_I-3E9xd7Tn3iReEzRLdTCSIGPwRrPs5XE3TZt_gMaurLNQy9TCnVVf4C_b5pUqI7bIK7tJoW0"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-16">
+<!-- Immersive Hero Gallery Section -->
+<section class="relative h-[90vh] w-full flex flex-col md:flex-row overflow-hidden bg-slate-100 dark:bg-slate-900">
+<div class="w-full md:w-2/3 relative group overflow-hidden">
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-all duration-700 z-10"></div>
+<img class="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105" data-alt="Large detailed photo of a terracotta vessel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6r1iIK_cTcTA1LcCU0prTP-_M-yTg6dGsq9TWFYC-TmQtYksJ4hhwzJiGxj5ra3zbROD1XJkF874WwFHAEzWbTBuF4Inb8AWd9HN-W-hVFmvfno2d9nL4tyb_zo3CeDTkOBx7U6T7nP65_eAzpEOl7FE-2358krV0K36ykCKv5jGgPKtXZOWiH_i-eY5fk0NoqVqHwgumMYKZANd42cHFA8qwgZdM2STFY7z6rzY3WWGqWDCqzLVdy5i9FEH2TQOHX1dHb06qLQc"/>
+<div class="absolute bottom-10 left-10 z-20">
+<button class="bg-white/90 backdrop-blur px-6 py-3 rounded-full flex items-center gap-3 text-slate-900 font-bold shadow-xl hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">play_circle</span>
+                        WATCH THE PROCESS
+                    </button>
+</div>
+</div>
+<div class="w-full md:w-1/3 flex flex-col justify-center p-12 md:p-20 bg-background-light dark:bg-background-dark">
+<nav class="flex gap-2 mb-8 text-xs font-bold uppercase tracking-tighter text-primary/60">
+<span>Collection</span>
+<span>/</span>
+<span>Vessels</span>
+</nav>
+<h1 class="text-5xl md:text-7xl font-black text-slate-900 dark:text-white leading-[0.9] mb-6">
+                    Ancient <br/><span class="text-primary">Earth</span> No. 04
+                </h1>
+<p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed font-light">
+                    Hand-thrown from riverbed clay, aged for seven months, and fired in a traditional wood-burning kiln. A piece of history for the modern home.
+                </p>
+<div class="flex items-center gap-6">
+<span class="text-3xl font-bold text-slate-900 dark:text-white">$480.00</span>
+<span class="text-sm font-semibold text-primary px-3 py-1 bg-primary/10 rounded-full">Limited Edition</span>
+</div>
+</div>
+</section>
+<!-- Narrative Section: Hands Behind the Clay -->
+<section class="py-32 px-6 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-5 relative">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Portrait of an elderly artisan potter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxJppvqS4f7F-8zq78Z-Zl3kG6eAGIYxQynkQoegAKW_kGbmFfcocmsxKz6hg9veNHBeh3fN-i4TAaa6mNLKeY7YT5IOTDUa6MNQdwfYhy1seZF2hZLr-4qr8xb6w1BQxewa6dyG2T5VPigJvE3UvojHKf3JaiZTchx2sl2_260d91OQEQC1rapeYLEMUbCx3WPHykHQazGKSthNUA9aGrtTUqIcJ2R_lblN9vLadA7RIloz4t7YzgneFdnSf4593NUhUQp8y8pY0"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-primary p-8 rounded-xl shadow-2xl text-white max-w-[240px]">
+<span class="material-symbols-outlined text-4xl mb-4">format_quote</span>
+<p class="italic font-medium leading-snug">"The clay speaks to the hands that respect its silence."</p>
+<p class="mt-4 font-bold text-sm uppercase tracking-widest">— Master Elias</p>
+</div>
+</div>
+<div class="md:col-span-7">
+<h2 class="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-4">The Artisan</h2>
+<h3 class="text-4xl md:text-6xl font-bold mb-8 text-slate-900 dark:text-white">Hands Behind <br/>the Clay</h3>
+<div class="space-y-6 text-xl text-slate-600 dark:text-slate-400 leading-relaxed font-light">
+<p>For forty-two years, Master Elias has greeted the sunrise at his wheel. Using a technique passed down through five generations of the Vazquez family, each vessel begins as raw river silt from the valley below.</p>
+<p>There are no mechanical aids here. No electric kilns. Only the rhythmic kick of the wooden wheel and the patient heat of the pine-wood fire. This is not manufacturing; it is a slow conversation between human spirit and primal earth.</p>
+</div>
+<button class="mt-10 flex items-center gap-2 font-bold text-primary group">
+                        LEARN THE FAMILY LINEAGE
+                        <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Authenticity & Heritage Dashboard -->
+<section class="bg-slate-900 py-32 text-white overflow-hidden relative">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="text-center mb-20">
+<h2 class="text-4xl md:text-5xl font-bold mb-4">Authenticity &amp; Heritage</h2>
+<p class="text-slate-400 max-w-2xl mx-auto text-lg">Every piece is tracked from its origin point, verified by the Geographical Indication (GI) council and secured with a unique digital certificate.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- GI Tagging -->
+<div class="bg-white/5 backdrop-blur-lg border border-white/10 p-8 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<h4 class="text-xl font-bold mb-3">GI Tag Registered</h4>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">Officially recognized as a protected regional craft under the 2024 Heritage Act, ensuring fair wages and cultural protection.</p>
+<span class="text-xs font-mono text-primary bg-primary/10 px-4 py-2 rounded-full border border-primary/20">REG_NO: #TX-9902-88</span>
+</div>
+<!-- GPS Coordinates / Mini Map -->
+<div class="bg-white/5 backdrop-blur-lg border border-white/10 p-8 rounded-2xl overflow-hidden flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-xl font-bold">Origin Kiln</h4>
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div class="h-32 bg-slate-800 rounded-lg mb-4 relative overflow-hidden grayscale opacity-60">
+<img class="w-full h-full object-cover" data-location="Oaxaca, Mexico" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzo8jR0kBTpCh18FTYfrpzpqbbqhJgf0sAVx6-Bc_t46zBC5ifpSeEhOOjzd2Lk64IIqPvv93VKsQV8H1RcSzkr_vL0Y71rePEfcjYpfcFLMCk15vQr7JIaHdPk4Ru1XfX8_vlq4GuA0M9OvFC5fnMb_ug3vTp21IEApFEOE8WCZRFZ4avknKwJlnmxzm4gJ4kr0nDlu5CdAE-WnIn9fnMeUI3PBMCuE9J_7gDq7lsBif3a-LVVFb3SAmhPrtuPmVP8sr1gxeAfgE"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-4 h-4 bg-primary rounded-full animate-ping"></div>
+</div>
+</div>
+<div class="text-center">
+<code class="text-sm font-mono text-slate-300">17.0654° N, 96.7236° W</code>
+<p class="text-xs text-slate-500 mt-2">Oaxaca Valley High Kilns</p>
+</div>
+</div>
+<!-- Certificate Preview -->
+<div class="bg-white/5 backdrop-blur-lg border border-white/10 p-8 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-4xl">description</span>
+</div>
+<h4 class="text-xl font-bold mb-3">Proof of Origin</h4>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">Download your cryptographically signed Certificate of Authenticity including kiln temperatures and clay analysis.</p>
+<button class="w-full border border-white/20 hover:bg-white hover:text-slate-900 transition-all py-3 rounded-lg flex items-center justify-center gap-2 font-bold text-sm uppercase">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Preview Certificate
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Specs Accordion Section -->
+<section class="py-32 px-6 max-w-4xl mx-auto">
+<h2 class="text-3xl font-bold mb-12 text-center text-slate-900 dark:text-white">Technical Specifications</h2>
+<div class="space-y-4">
+<details class="group bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm" open="">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="text-lg font-bold">Dimensions &amp; Weight</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6 border-t border-slate-100 dark:border-slate-700 grid grid-cols-2 gap-8 text-slate-600 dark:text-slate-400">
+<div>
+<p class="text-xs uppercase font-bold text-primary mb-1">Height</p>
+<p class="text-xl font-medium text-slate-900 dark:text-white">32.5 cm (12.8")</p>
+</div>
+<div>
+<p class="text-xs uppercase font-bold text-primary mb-1">Diameter</p>
+<p class="text-xl font-medium text-slate-900 dark:text-white">18.0 cm (7.1")</p>
+</div>
+<div>
+<p class="text-xs uppercase font-bold text-primary mb-1">Weight</p>
+<p class="text-xl font-medium text-slate-900 dark:text-white">2.4 kg (5.3 lbs)</p>
+</div>
+<div>
+<p class="text-xs uppercase font-bold text-primary mb-1">Capacity</p>
+<p class="text-xl font-medium text-slate-900 dark:text-white">4.2 Liters</p>
+</div>
+</div>
+</details>
+<details class="group bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="text-lg font-bold">Material &amp; Finish</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6 border-t border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+<p class="mb-4">100% natural micaceous clay sourced from local riverbeds. The metallic sheen is a natural property of the mineral content in the earth, not a chemical glaze.</p>
+<div class="flex gap-4">
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-900 rounded text-xs font-bold uppercase">Food Safe</span>
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-900 rounded text-xs font-bold uppercase">Lead-Free</span>
+</div>
+</div>
+</details>
+</div>
+</section>
+<!-- Image Grid Closeups -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-4 mb-32">
+<div class="aspect-square rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close up texture of terracotta glaze" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZjCF0s6-3oNnCD96yrQDSxF0hcKOcw36Vd8_zMdKeQdBg7Iz7WTJY7szuggOK8OkAg7iAcBPVVst2LAGCbniGoBwsvhOIzGIhqWBxSQYZq_wAaoBxXuPpXcbp9c51VXicWmi3ACbrAfNYhO6TwjtD1uQV3JtEEyaVFAGmBE3Z_D0JfbaoHPldHFpSlxxRZWHSQD57bQ-qTUvqvthWf15_czRPsC6_RVg9tYobH0Jgky8hkQWhPDSVdmuVOIynXKSYTdX7f1iif2Q"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Artisan working on a potter wheel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW-DCQyAvSaDmtdByviky57xZfbK_gzBgTCBjO9dpt1ueE05z2KzgE5qrPu3GNSkRrnw-pXAedMwaib529VDKY4RdvUZBZf4vbBSI2Pg5GjzMH02zVb0t2_4OP2LArc22Kv_ualkygS-_k-gdzKVnLX9u2FrbGv6MJET_CxgmTUP8DvotgGHxSL7L3Nv1A_hXkC7hTu6JgDFc665of8YodmE936cxhD7YzZOrU59mEtWKHcDSc12u5gy58BcGap2UN3Gp6GbC1bjc"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Wood fired kiln interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCheGNvr3RXHVSFTaUaa_gxTqxAH0xhC4cyBqHkrdi4N56M-oyusSicJN-m9gHAHD-AEqjvGzjyQV7bwtfGv9RzoDsolGsPNxVpPXdTrYl50_3b9oWQtNPoeSbSdJW6Ma8Do96-TAfgK2LLVKaZy_t7bWLfiAF0twkE9rxe1Xbrsfer_W196v2AyPZN-I5hmMK2axslg9RmJS3IwLwzhROn8vitGpBjq4jiZlZ_qNqjSG_LiJG0Hi8UPOacE-PbucwPo2dmOAKwRlA"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Finished terracotta pots in sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmsuyrniLUuqiwP9idESV167coEfaeoSGRma3wV0GER2o_TiJznWHdCvtm7Q1X6lvT93geWiFkp90MOh0qW_XkvJaP9pbir5Mx4718QejlXDcwR5ITLKwT1TnIfV40jUp-1OnKGBDnr7M3VesSPt7queb7klXYCZBFEvLZ6YnFZTXHRGecrqpuiR7uPvg2qtKE2tyU_vvDVMpHIr9CwYO9APrBY4t1Rgy0XP20uZ4oyoz1l4rn2yKzRX3HkE8b_LRm-uYYfFluybM"/>
+</div>
+</section>
+</main>
+<!-- Floating Action Bar -->
+<footer class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-2xl z-50">
+<div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-2xl rounded-full p-2 flex items-center justify-between pl-8">
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase text-primary tracking-widest">Ancient Earth No. 04</span>
+<span class="text-xl font-black text-slate-900 dark:text-white">$480.00</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-full px-4 py-3 gap-6 mr-2">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-bold w-4 text-center">1</span>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<button class="bg-primary text-white font-black px-8 py-4 rounded-full flex items-center gap-3 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">shopping_basket</span>
+                    ADD TO BASKET
+                </button>
+</div>
+</div>
+</footer>
+<!-- Global Footer -->
+<footer class="bg-background-light dark:bg-background-dark py-20 px-6 border-t border-slate-200 dark:border-slate-800 pb-40">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-2">
+<h2 class="text-2xl font-extrabold mb-6">Artisan Ceramics</h2>
+<p class="text-slate-600 dark:text-slate-400 max-w-sm mb-8">Preserving the legacy of traditional hand-thrown pottery through direct support of master artisans and rural workshops.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Explore</h4>
+<ul class="space-y-4 text-slate-600 dark:text-slate-400 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">All Ceramics</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">The Kiln Process</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Meet the Potters</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">GI Verification</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Support</h4>
+<ul class="space-y-4 text-slate-600 dark:text-slate-400 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Shipping Global</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns &amp; Care</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Wholesale Inquiry</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-xs text-slate-500 font-medium">© 2024 Artisan Ceramics. All rights reserved. Registered Heritage Partner.</p>
+<div class="flex items-center gap-6 text-xs text-slate-500 font-bold uppercase tracking-tighter">
+<span>Visa</span>
+<span>Mastercard</span>
+<span>Amex</span>
+<span>Apple Pay</span>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma - Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center justify-between p-4 max-w-md mx-auto">
+<button class="text-slate-900 dark:text-slate-100 p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Checkout</h1>
+<button class="text-slate-900 dark:text-slate-100 p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-primary/10 h-1">
+<div class="bg-primary h-full transition-all duration-500" style="width: 33.33%;"></div>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-32">
+<!-- Accordion Container -->
+<div class="flex flex-col space-y-px">
+<!-- 1. Cart Summary (Expanded by default) -->
+<details class="group bg-white dark:bg-background-dark/40" open="">
+<summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white text-sm font-bold">1</span>
+<h2 class="text-base font-semibold">Cart Summary</h2>
+</div>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 space-y-4">
+<!-- Item 1 -->
+<div class="flex gap-4 py-4 border-t border-primary/5">
+<div class="w-20 h-24 rounded-lg bg-center bg-cover bg-no-repeat flex-shrink-0" data-alt="Premium organic cotton bedding set in sand color" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXxabNZ5bFd87QBIp2RWTDoVqzFqQp0THrFuMSIpEZF1FvBu8rQ6I4iNEmFmDvQ6UoAzI-cZmeOnoqrA58jlrYumGPYOfpnK4TPUrr2tr7YUQfeQm-t4F2Y269iw0T5AE23wAwq9hM3cYG96DrUW7okoQa7MVL2RYWqQPDrPGv-lFpfJH7Pt2JppoRQYUcGcHpLNk3rTGjy2ZjRTsiBbeHi7WR9QwZniYghzcLVlefyRMBOoJ5lKUJ1ioF-B1k6kqcL-hiG-4KEEg');">
+</div>
+<div class="flex flex-col justify-between flex-1">
+<div>
+<h3 class="font-medium text-slate-900 dark:text-slate-100 line-clamp-1">Premium Linen Set</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Queen / Sand</p>
+<p class="text-sm font-bold text-primary mt-1">$249.00</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center border border-primary/20 rounded-lg overflow-hidden h-8">
+<button class="px-2 hover:bg-primary/10 transition-colors text-primary"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="px-3 text-sm font-medium">1</span>
+<button class="px-2 hover:bg-primary/10 transition-colors text-primary"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<button class="text-xs text-slate-400 hover:text-primary underline">Remove</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 py-4 border-t border-primary/5">
+<div class="w-20 h-24 rounded-lg bg-center bg-cover bg-no-repeat flex-shrink-0" data-alt="Textured organic cotton throw blanket in terracotta" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDT3oys8Ct-LqAzGVk_iFt7AR_NhI85TkudBl2Yiqw7_AJhhKc7s3-NokIRF4WwN_bKjL7w50Q5hzfiEhfqW0M5_tUJg8F38zX6a_srCkkCSXuctZvxkm9UCLCyZUapEz4RIaSxOhA8HyaNkOwkmMKehcJ7JeZGqKPNuDO6ky8s5SObV9QQtoFCZRELK3PZOZvIn6iJEyrLqEi2xW_IN5e6G3zvAIMA_EoDtG2YKv14CPWDKpIicd7WK9vJozgJTEDu0Cb2jCYDYkE');">
+</div>
+<div class="flex flex-col justify-between flex-1">
+<div>
+<h3 class="font-medium text-slate-900 dark:text-slate-100 line-clamp-1">Organic Cotton Throw</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">One Size / Terracotta</p>
+<p class="text-sm font-bold text-primary mt-1">$85.00</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center border border-primary/20 rounded-lg overflow-hidden h-8">
+<button class="px-2 hover:bg-primary/10 transition-colors text-primary"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="px-3 text-sm font-medium">1</span>
+<button class="px-2 hover:bg-primary/10 transition-colors text-primary"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<button class="text-xs text-slate-400 hover:text-primary underline">Remove</button>
+</div>
+</div>
+</div>
+<button class="w-full py-3 bg-primary/10 text-primary font-bold rounded-lg hover:bg-primary/20 transition-colors">
+                        Add Promo Code
+                    </button>
+</div>
+</details>
+<!-- 2. Shipping Details -->
+<details class="group bg-white dark:bg-background-dark/40">
+<summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-primary/5 transition-colors border-t border-primary/5">
+<div class="flex items-center gap-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full border border-primary/20 text-primary text-sm font-bold group-open:bg-primary group-open:text-white transition-colors">2</span>
+<h2 class="text-base font-semibold">Shipping Details</h2>
+</div>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform text-slate-400 group-open:text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-8 space-y-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2">
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Full Name</label>
+<input class="w-full bg-background-light dark:bg-background-dark/60 border-primary/10 rounded-lg focus:ring-primary focus:border-primary transition-all" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="col-span-2">
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Shipping Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">location_on</span>
+<input class="w-full pl-10 bg-background-light dark:bg-background-dark/60 border-primary/10 rounded-lg focus:ring-primary focus:border-primary transition-all" placeholder="Street Address" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">City</label>
+<input class="w-full bg-background-light dark:bg-background-dark/60 border-primary/10 rounded-lg focus:ring-primary focus:border-primary transition-all" placeholder="New York" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">ZIP Code</label>
+<input class="w-full bg-background-light dark:bg-background-dark/60 border-primary/10 rounded-lg focus:ring-primary focus:border-primary transition-all" placeholder="10001" type="text"/>
+</div>
+</div>
+<div class="space-y-3">
+<p class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Shipping Method</p>
+<label class="flex items-center justify-between p-4 border border-primary/20 rounded-lg cursor-pointer bg-primary/5">
+<div class="flex items-center gap-3">
+<input checked="" class="text-primary focus:ring-primary h-5 w-5 border-primary/30" name="shipping" type="radio"/>
+<div>
+<p class="font-medium">Standard Shipping</p>
+<p class="text-xs text-slate-500 italic">3-5 Business Days</p>
+</div>
+</div>
+<span class="font-bold text-sm">Free</span>
+</label>
+<label class="flex items-center justify-between p-4 border border-primary/5 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-primary h-5 w-5 border-primary/30" name="shipping" type="radio"/>
+<div>
+<p class="font-medium">Express Shipping</p>
+<p class="text-xs text-slate-500 italic">1-2 Business Days</p>
+</div>
+</div>
+<span class="font-bold text-sm">$15.00</span>
+</label>
+</div>
+</div>
+</details>
+<!-- 3. Payment Method -->
+<details class="group bg-white dark:bg-background-dark/40">
+<summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-primary/5 transition-colors border-t border-primary/5">
+<div class="flex items-center gap-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full border border-primary/20 text-primary text-sm font-bold group-open:bg-primary group-open:text-white transition-colors">3</span>
+<h2 class="text-base font-semibold">Payment Method</h2>
+</div>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform text-slate-400 group-open:text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-8 space-y-6">
+<div class="flex gap-2">
+<button class="flex-1 flex items-center justify-center gap-2 py-3 border border-primary/10 rounded-lg bg-black text-white hover:bg-slate-900 transition-colors">
+<span class="material-symbols-outlined text-sm">ios</span> Pay
+                        </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3 border border-primary/10 rounded-lg bg-white text-slate-900 hover:bg-slate-50 transition-colors font-semibold">
+                            PayPal
+                        </button>
+</div>
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-primary/10"></div>
+<span class="flex-shrink mx-4 text-xs font-bold text-slate-400 uppercase">Or Credit Card</span>
+<div class="flex-grow border-t border-primary/10"></div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Card Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">credit_card</span>
+<input class="w-full bg-background-light dark:bg-background-dark/60 border-primary/10 rounded-lg focus:ring-primary focus:border-primary transition-all" placeholder="0000 0000 0000 0000" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Expiry Date</label>
+<input class="w-full bg-background-light dark:bg-background-dark/60 border-primary/10 rounded-lg focus:ring-primary focus:border-primary transition-all" placeholder="MM/YY" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">CVV</label>
+<input class="w-full bg-background-light dark:bg-background-dark/60 border-primary/10 rounded-lg focus:ring-primary focus:border-primary transition-all" placeholder="123" type="text"/>
+</div>
+</div>
+</div>
+</div>
+</details>
+</div>
+<!-- Final Trust & Review Signals -->
+<div class="p-6 text-center space-y-4 opacity-70">
+<div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-500">
+<span class="material-symbols-outlined text-sm">lock</span>
+                Secure 256-bit encrypted checkout
+            </div>
+<p class="text-xs text-slate-400">Hand-packed with care in sustainable packaging.</p>
+</div>
+</main>
+<!-- Sticky Bottom Bar -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-primary/10 p-4 pb-8 z-50">
+<div class="max-w-md mx-auto space-y-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500 font-medium uppercase tracking-widest">Total to pay</span>
+<span class="text-2xl font-bold text-slate-900 dark:text-slate-100">$334.00</span>
+</div>
+<details class="group/summary relative">
+<summary class="flex items-center gap-1 text-sm font-semibold text-primary cursor-pointer list-none">
+                        View Details
+                        <span class="material-symbols-outlined text-base group-open/summary:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="absolute bottom-full right-0 mb-4 w-64 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-2xl border border-primary/10 animate-in fade-in slide-in-from-bottom-2">
+<div class="space-y-2 text-sm">
+<div class="flex justify-between">
+<span class="text-slate-500">Subtotal</span>
+<span>$334.00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500">Shipping</span>
+<span class="text-green-600 font-medium">Free</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500">Estimated Tax</span>
+<span>$0.00</span>
+</div>
+<div class="border-t border-primary/10 mt-2 pt-2 flex justify-between font-bold">
+<span>Order Total</span>
+<span>$334.00</span>
+</div>
+</div>
+</div>
+</details>
+</div>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/25 hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                Complete Purchase
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+</body></html>

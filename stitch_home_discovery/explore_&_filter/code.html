@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma - Explore the Craft</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#cf5417",
+                "background-light": "#f8f6f6",
+                "background-dark": "#211611",
+              },
+              fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center justify-between px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl leading-none">menu</span>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">Explore the Craft</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-2xl text-slate-700 dark:text-slate-300">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Search Bar Area -->
+<div class="px-4 pb-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary/60 group-focus-within:text-primary">search</span>
+</div>
+<input class="w-full pl-12 pr-12 py-3.5 bg-white dark:bg-stone-900 border-none rounded-xl shadow-sm focus:ring-2 focus:ring-primary/50 text-base placeholder:text-slate-400 transition-all" placeholder="Search for hand-woven rugs..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-2 flex items-center">
+<button class="p-2 bg-primary text-white rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">tune</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Recent Searches Section -->
+<section class="mt-6 px-4">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Recent Searches</h3>
+<button class="text-primary text-sm font-semibold">Clear All</button>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-stone-900 rounded-full border border-primary/10 whitespace-nowrap text-sm font-medium shadow-sm hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-lg text-primary/60">history</span>
+                    Andean Wool
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-stone-900 rounded-full border border-primary/10 whitespace-nowrap text-sm font-medium shadow-sm hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-lg text-primary/60">history</span>
+                    Black Clay Pottery
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-stone-900 rounded-full border border-primary/10 whitespace-nowrap text-sm font-medium shadow-sm hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-lg text-primary/60">history</span>
+                    Indigo Dye
+                </button>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="mt-8">
+<div class="px-4 mb-4 flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">Browse Categories</h2>
+<p class="text-slate-500 text-sm">Discover by material and craft</p>
+</div>
+<button class="text-primary font-bold text-sm">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar px-4 pb-4">
+<div class="flex-shrink-0 w-36 group">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative mb-2 shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of artisan ceramics with earthy textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlSArVSS1-LgXmerqYonwW2_nM9pkiqk-2eIfon88WO8cC5pEzNS_Lfq7zezvDDFpj3pe7FI0sGsRDdt-GGOqhN3z8k7b_Z1fxkUDuLLQ-L74BTmpDkAtiu0cpzVKAYRxFCabf3knHMYRqXNKf8c1071-eREkwoY06jo79styjg_V4A-RVmc08UvrW-uXrZ3wQw6mo1ejd7SO08vAvd1AOgmPFh2be_PUHvtnpoLqh7aMF1QwSRY0F30DVf9Kl6s8kciyBOdtrDXI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white font-bold text-lg">Ceramics</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-36 group">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative mb-2 shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Detailed view of hand-woven colorful textiles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5h59PWzVSIDqZUXhlBgEJ_-ZnmMA-3nZKcGMshFMR62kswY8ZVmwI6kQWNVWBwGyCBTIi_u4BXDdUZuV9Gm44sExw0TujXi40PVKHFN_awskxyFbv09gns8dryTV7u5rjL_MTYtrbYNbmu2h34cQ-bOSsVqsRAe97EjTPzCanklmUE3HVE6WiIb-PIJPmxaFiwb98SlU5Y5RRvQJ3TmKqyK62B1KQG99p9mehHi4JnvJFi_oEwtxNSj_FwipXl1qtnaVCP8fGsiE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white font-bold text-lg">Textiles</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-36 group">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative mb-2 shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Artisanal hand-crafted wooden bowls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCharoTfMT5gcWFNQ5fV709Td92wbWeU49krAPF8u7VUJl6vH1qiL3v14N-tv21_RjkOEXnSRp9QOiqL8D8ddv3ym-SAOwW7odhpw25G_1AQLO5u7J2KBqDg_Hjte7FhLhKz00l2LGZeyrQJAN3HYZYibOC9inlfQfo80d5CuikBDQ5ODooksCEifRLPgBvU-k00j5dPUBtwVpISzPVW_tbmcZx7ds1zuCyKQtmYaOs-umjrQ4WfFeJdjSWuL11Be3MMa_21zqNADI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white font-bold text-lg">Woodwork</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-36 group">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative mb-2 shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Handcrafted silver jewelry on a stone surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCghCeeOKSm4zJowfh_SSsb6UeMmU00Y8RmxH7YGsXQGIUNK1XiGu8FK0jLtxV4bsTh5dBtCDLA5WwksFeNr69aq1QcpGPCUW1JuKvKB5czNZwZZJVrlF3q2-xFPtSzHzmZSIZMvY2V_JjD5uZL5sAjp-Uh6qw14pL1KSoBb2gpBc-HANCs9oxOJDQD3ElL-a15A3_7IPlPmnNSY8NuWIel2sHPZ-8RY6ngd1luSZLMnMHXLswCp8wuihRwfWNW1lk39yOdL1DE4E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white font-bold text-lg">Jewelry</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Regional Discovery Section -->
+<section class="mt-6 px-4">
+<div class="mb-4">
+<h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">Explore by Region</h2>
+<p class="text-slate-500 text-sm">Authentic crafts from sacred landscapes</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="relative rounded-2xl overflow-hidden aspect-square shadow-lg group col-span-2 h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Scenic view of the Andean Highlands mountains" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwZefRFqT_f3VUgQeaWHeVLubBKAS30uxg_CqiEpWKMpzh0LrAKEkKcBoUY9uEPBdg79exoyPpI7UNiH-_YYDJ8HskRuPd4PyNJP2FKvjqGnMtr2NB2ouaXX3ZDGq63bjx7klyJnvMVy5kxarLH2WBRI6Fjz7jjQb8rXDgeeJ4w0M-g35CpTzfDc5kLJqCfw9DW5BJ2rn9u3NiphP4XK6_PnJYNOpg2EbJH3pGMpPmzbzHNtkCYiGTy9NUsgqO7uYpR-cLgPTdtiM"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center px-6">
+<span class="text-primary text-xs font-bold uppercase tracking-widest mb-1">Featured Region</span>
+<h3 class="text-white text-2xl font-bold">Andean Highlands</h3>
+<p class="text-white/80 text-sm max-w-[200px] mt-2">Discover the centuries-old tradition of alpaca weaving.</p>
+<button class="mt-4 w-fit px-4 py-2 bg-white text-primary rounded-full text-xs font-bold">Explore Now</button>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden aspect-square shadow-lg group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Colorful colonial streets of Oaxaca Valley" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVWmdrrGGzn0eoSP7yJCKj1ojbIiZ1n3G81CnPG1TPYi6AJdZctAw43RR2H4W-f1TFeMaj1k5cu6zb1FHZ0punFuTmS9sbaKjg6cZmiX5qtrPapi4glsvbHPGSs0L6CiokMiyn5VIGL3Iw-hCqu7CtUL_b0f9YlBDLQ-1Zu7JSLb2B7Ou3xRuVAkosWkQ8RvVzgjQEy4hRQZ_5cShpHuRX0yXyFdDy0CtoFUPyjdABQVjOr_DP2YbDqwcRd74nn3KWLwOPeHAOrZU"/>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute bottom-4 left-4">
+<h3 class="text-white font-bold text-lg">Oaxaca Valley</h3>
+<div class="flex items-center text-white/90 text-xs">
+<span class="material-symbols-outlined text-xs mr-1">location_on</span>
+                            Mexico
+                        </div>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden aspect-square shadow-lg group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Traditional architecture in Kyoto Prefecture Japan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCajba3lJSYxvIFR7ZWUNRteol_hT7W_yaYVVL3ngEzOiQTbWXQk8IU97owU65V9KP3d1BCp-0C9J1KjW118vkPbL1R2q7TUGRqxN6uIfeZACZev-K1lXAfDTjjc7WNXoab0Bh_hDZvy-Up3nk6nJAMldu6aYiAAnhK_-PE-8npl9tuIS5H4-d3eDQW0ieEO_MfGWj1Gd7-_eNZLY_vmPtfvm8jj1mOWuEY5g8gJiMEQyDdDikIFGymGguHp_g0vfBw2HHepRS-29o"/>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute bottom-4 left-4">
+<h3 class="text-white font-bold text-lg">Kyoto Prefecture</h3>
+<div class="flex items-center text-white/90 text-xs">
+<span class="material-symbols-outlined text-xs mr-1">location_on</span>
+                            Japan
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Artisan Card -->
+<section class="mt-10 px-4 mb-8">
+<div class="bg-primary/5 dark:bg-white/5 border border-primary/20 rounded-3xl p-6 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full overflow-hidden border-2 border-primary mb-4 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait of an elderly artisan weaver smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqxY8bzEzg9_m6GgPG3O6YPcR4kmRwDmGWFsO5imAoQrl5m8dgufTm472XeeCCsDTIegHuHKWTX2Ehlmoy3-ePYxorO_xhMhO8T7LgE4okPZbLe0hRvfKFJGWm-pUgt2UptQ13QXkhbge2Inf-OsjaLXgB4v8MpM9_bkCJ42Eop5WxJCFCLE_APc69PJPAa-5Nxx-8jQLM824_T7zQNFqF3pSYCoJ9wvTufbDNbkqmMOKglvp_ZF_yqoAMd-Jz-qPPFEcSUlipLaE"/>
+</div>
+<span class="text-primary font-bold text-xs uppercase tracking-widest mb-1">Meet the Maker</span>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100">Elena Vasquez</h3>
+<p class="text-slate-500 text-sm mt-2 mb-4 leading-relaxed">Master of the backstrap loom with over 40 years of experience in the highlands of Peru.</p>
+<button class="px-6 py-2.5 bg-primary text-white rounded-full font-bold text-sm shadow-lg shadow-primary/20">Read Her Story</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-stone-900/90 backdrop-blur-lg border-t border-slate-200 dark:border-stone-800 px-6 pb-6 pt-3 z-50">
+<div class="flex justify-between items-center max-w-lg mx-auto">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary font-variation-fill-1">explore</span>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Explore</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full group-hover:bg-slate-100 dark:group-hover:bg-stone-800 transition-colors">
+<span class="material-symbols-outlined text-slate-400">category</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Collections</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full group-hover:bg-slate-100 dark:group-hover:bg-stone-800 transition-colors">
+<span class="material-symbols-outlined text-slate-400">groups</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Artisans</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full group-hover:bg-slate-100 dark:group-hover:bg-stone-800 transition-colors">
+<span class="material-symbols-outlined text-slate-400">person</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Map Context Hint (Invisible trigger but shows logic) -->
+<div class="hidden" data-location="Cusco, Peru" style=""></div>
+<div class="hidden" data-location="Oaxaca, Mexico" style=""></div>
+</body></html>

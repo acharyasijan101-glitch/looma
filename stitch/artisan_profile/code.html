@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artisan Profile | Looma</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cf5417",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .editorial-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-300">
+<!-- Sticky Header -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="text-sm font-bold uppercase tracking-widest text-primary">Artisan Profile</div>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</nav>
+<main class="max-w-2xl mx-auto pb-24">
+<!-- Hero Section -->
+<header class="relative h-[80vh] w-full overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover scale-105" data-alt="Close up portrait of an elderly artisan weaver smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0aQ0WSvz8Nnx2UXrjKXHlO7nky22odklN32O9mwTUJBGGXthDQmprTLGNxdMJ__6ZhQ-OId0TVEJzNmWaszR-rCptrBgppix2xeNtHK54WBLLggaqa1L1olFrOCvneLQSkDiXrE8L_v4CNqSoAeKfb7vIVrdvmMFy-Ywu0qJ7UNhVlorqW8zjt8RoaMZ2ybiHk-fXfSO21kmumXKu71PXjxeResPuxJvZ_rerXUs5MMdVkcKQJ2lEyef_owrHtdn2ZBW0jbqxO_0');">
+</div>
+<div class="absolute inset-0 editorial-gradient flex flex-col justify-end p-8 text-white">
+<span class="text-primary font-semibold tracking-widest uppercase text-sm mb-2">Master Weaver</span>
+<h1 class="text-5xl font-extrabold leading-tight mb-2">Elena Rodriguez</h1>
+<p class="text-lg opacity-90 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">location_on</span>
+                    Oaxaca, Mexico
+                </p>
+</div>
+</header>
+<!-- The Journey (Editorial Bio) -->
+<section class="px-6 py-16">
+<div class="max-w-prose mx-auto">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-[1px] flex-1 bg-primary/30"></div>
+<h2 class="text-primary font-bold uppercase tracking-[0.2em] text-xs">The Artisan's Journey</h2>
+<div class="h-[1px] flex-1 bg-primary/30"></div>
+</div>
+<p class="text-2xl font-light leading-relaxed mb-8 text-slate-700 dark:text-slate-300">
+<span class="text-6xl font-extrabold text-primary float-left mr-4 mt-2 leading-[0.8]">E</span>
+                    lena began her journey at the age of six, learning the rhythmic dance of the backstrap loom from her grandmother. In the highlands of Oaxaca, weaving is more than a craft—it is a conversation with ancestors.
+                </p>
+<p class="text-lg font-light leading-relaxed text-slate-600 dark:text-slate-400">
+                    Today, she preserves five centuries of Zapotec weaving traditions. Every thread is a deliberate choice, using only hand-spun cotton and organic earth pigments derived from pomegranate skins, indigo, and walnut shells.
+                </p>
+</div>
+</section>
+<!-- Impact Stats -->
+<section class="px-6 py-12 bg-primary/5 dark:bg-primary/10 rounded-xl mx-4 mb-16">
+<div class="grid grid-cols-3 gap-4 text-center">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary mb-2 text-3xl">family_history</span>
+<span class="text-2xl font-bold">3</span>
+<span class="text-[10px] uppercase tracking-wider font-semibold text-slate-500">Generations</span>
+</div>
+<div class="flex flex-col items-center border-x border-primary/20">
+<span class="material-symbols-outlined text-primary mb-2 text-3xl">groups</span>
+<span class="text-2xl font-bold">15+</span>
+<span class="text-[10px] uppercase tracking-wider font-semibold text-slate-500">Families</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary mb-2 text-3xl">eco</span>
+<span class="text-2xl font-bold">100%</span>
+<span class="text-[10px] uppercase tracking-wider font-semibold text-slate-500">Organic</span>
+</div>
+</div>
+<p class="text-center mt-8 text-sm italic text-slate-500">"When you wear a Looma piece, you carry the history of my village."</p>
+</section>
+<!-- Featured Works Gallery -->
+<section class="px-6 mb-20">
+<div class="flex justify-between items-end mb-8">
+<h3 class="text-3xl font-bold">Featured Works</h3>
+<a class="text-primary font-bold text-sm underline underline-offset-4" href="#">View Collection</a>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-4">
+<div class="rounded-lg overflow-hidden aspect-[3/4] bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Handwoven textile with intricate geometric patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSldv9WKBHmSl7zUAHXYrS7ievbRblwNyLIbAleHCaKOaHx_f2I_-oRdVcdHw-HZyVvSg8LPpEBOEqAYHZeVAp50cq7YrB8jACKmdSht0wRzAD_PFoAKv06VLe6EjFwm36rHaItY3Vuj1cOPinIfNheUEhUWpU1G30PbNCh8JREk6b_A36qo_n_WuHv555yp-LCknUPY9NK1JtKhRTpotThI9curJji7Y6RfNeT7lQOWqGsF2gF02S2w_T8QuLzpv0CL4bizFcafk"/>
+</div>
+<div class="rounded-lg overflow-hidden aspect-square bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Detail shot of organic dyed blue threads" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmxF2tJCZ3_6EwYSIAUScGGWQwCpLwkfThhs3NtHLR8vJvz_roMQo6bWXwjycEtYC_Va_vSzIU0VOIAEIoRBIoMMVryLAcWDI7dCVxFVM8fXDXKzJBFJMwzGWCeSTVyQmTQQt3Q0dyQZQrg4U27dvCJy4yq405w0MjfyV0PGSRPu6jZ7Lqkm_1ytcRMwCxQz5LTPKgL4LhLo_W6lGqIXWsQzEASE8shRGLsAqqzbwmpDYxikrcwgCVA2WAroJvnz3QRiR8ALs1Pe8"/>
+</div>
+</div>
+<div class="flex flex-col gap-4 pt-8">
+<div class="rounded-lg overflow-hidden aspect-square bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Artisanal woven blanket on a rustic chair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfnhsCmF1TQk3ZfVwBa0ogcUq72Ev1Pp70jRMbuz-Lmh_0t9J0zly1pcs3jHlcuHDdqy1L42Qg6UoOgUDCzqhiaz3bAzkPolDzNOPiGsEBv9nzg6qpWPuKH4bK46j2MY_l4_SLVkhmfQCWieWoCjmozBiXtWprUI_-rLQrWcWNVMQ45Ntz4mjMEjcwFdmb0psaSTavEMZZnjzVariLZmtQTM1uGRIg-wh0SXjZkGHrKhNrg02fSAsTPRBIKoRcoF1WwOElWn59CRA"/>
+</div>
+<div class="rounded-lg overflow-hidden aspect-[3/4] bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Weaving process on a traditional backstrap loom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD44kF0UymD7cbOMHyUG9o6oTQq7spRPMbA6mEmOecnH1LP5qJACNwB86q3rEk6aEiF0ZQZodnC43q2Av9r0zNRjc7lAjARRC0kDTwJJxsW-V2sBgPBg3V6DYEn-A3DyKE98i0GXz-Hi9KWzXJoDD8CzLdms7yYIQokhsBB3oaYRJic8uEJ2RyN4QkLuBAO28hBLb4oq6TJMPqTY52SRxx1rTTsqgxN99ajBaheA5sP3fXx1H5nW-HwJikiFhYPxoxa_A2TZK8N3OM"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Technique Spotlight -->
+<section class="bg-background-dark text-white py-16 px-6">
+<h3 class="text-2xl font-bold mb-8">Traditional Techniques</h3>
+<div class="flex overflow-x-auto gap-6 no-scrollbar pb-4 -mx-6 px-6">
+<div class="min-w-[280px] group">
+<div class="h-48 rounded-xl overflow-hidden mb-4 border border-white/10">
+<img class="w-full h-full object-cover" data-alt="Indigo dye being prepared in a large vat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYbaupzmE8Uo0xkEuhlZ_jCys_FZvj182xTyUo86VhQzD6WQHHOE7adWR0e4KY_zDaio2VLFcPRqZdh4o3TIEzL--hsK9NB_K5zPQSNkfcpeqFgrFsnUHdHdF3hJoY4cvmatvXOe5JrF2A0JkFPuSrFzCjPwR-X3iAwfsjLq6E04wpxNDd-vq96V4a-TDK8GJ5BOjoApTXmDmqiUlT2FYVTnAKdJvvgqa9fe7n0xLK81qCe4ZWaxx6V7c4VLqWNZ1cb_WE-S7k-gM"/>
+</div>
+<h4 class="text-primary font-bold mb-2">Natural Indigo Dyeing</h4>
+<p class="text-sm text-slate-400 leading-relaxed">The deep blues are achieved through a 14-day fermentation process using local indigofera plants.</p>
+</div>
+<div class="min-w-[280px] group">
+<div class="h-48 rounded-xl overflow-hidden mb-4 border border-white/10">
+<img class="w-full h-full object-cover" data-alt="Hand spinning cotton on a wooden spindle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFkD7V9nTiKsQpH_GwK9h6muK4Im6I81qETpFDt_FIyz-UKPLYzwttH1xa2WMfVidKXugyc-gkcU9sLJyy935mJg1GBgYOB7GyqCZcVVTVmt9XG0LEDRkFqeC347CEcVaRlYHE2lOB35CC7GL1dYeR-sARlC8IS44xBUcXBoivB8bH29dDKdWd392qMZZMmgejvPIyG-LiNsCYcGUwoW_Ykbt8AkcszKx0B7iroYv6OdFt9U0LaiOyfy6jdoV7xu1jQq3Po1uzAKs"/>
+</div>
+<h4 class="text-primary font-bold mb-2">Hand-spun Cotton</h4>
+<p class="text-sm text-slate-400 leading-relaxed">Every thread is spun by hand, resulting in a unique texture that machines cannot replicate.</p>
+</div>
+</div>
+</section>
+<!-- Trust Signals & Certifications -->
+<section class="px-6 py-16 flex flex-col items-center">
+<div class="grid grid-cols-2 gap-8 w-full">
+<div class="flex flex-col items-center p-6 border border-slate-200 dark:border-slate-800 rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-3">verified</span>
+<span class="text-xs font-bold uppercase tracking-widest text-center">Heritage Certified</span>
+<p class="text-[10px] text-slate-500 mt-2 text-center">Oaxacan Ministry of Culture</p>
+</div>
+<div class="flex flex-col items-center p-6 border border-slate-200 dark:border-slate-800 rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-3">workspace_premium</span>
+<span class="text-xs font-bold uppercase tracking-widest text-center">Master Artisan</span>
+<p class="text-[10px] text-slate-500 mt-2 text-center">UNESCO Craft Recognition</p>
+</div>
+</div>
+<button class="mt-12 w-full bg-primary text-white font-bold py-5 rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">shopping_basket</span>
+                Support Elena's Craft
+            </button>
+</section>
+<!-- Footer -->
+<footer class="px-6 py-12 border-t border-slate-200 dark:border-slate-800 text-center">
+<div class="size-12 bg-primary/20 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined font-bold">eco</span>
+</div>
+<p class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Authentic Looma Partner</p>
+<p class="text-[10px] text-slate-400 mt-4">© 2024 Looma Artisanal Collective. All rights reserved.</p>
+</footer>
+</main>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

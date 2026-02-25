@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Looma Journal - Stories from the Field</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#cf5417",
+              "background-light": "#f8f6f6",
+              "background-dark": "#211611",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Header / Top Nav -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center justify-between px-4 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">menu</span>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 uppercase">Looma</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center p-1">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">search</span>
+</button>
+<button class="flex items-center justify-center p-1">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">bookmark</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-24">
+<!-- Editorial Title Section -->
+<section class="px-5 pt-8 pb-6">
+<h2 class="text-4xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-slate-100">
+                Stories from <br/><span class="text-primary italic font-light">the Field</span>
+</h2>
+<p class="mt-3 text-slate-500 dark:text-slate-400 text-sm leading-relaxed max-w-[90%]">
+                Immersive narratives celebrating the hands, hearts, and heritage of master artisans worldwide.
+            </p>
+</section>
+<!-- Category Filter Chips -->
+<nav class="flex gap-3 px-5 overflow-x-auto hide-scrollbar pb-6">
+<button class="flex h-10 shrink-0 items-center justify-center rounded-full bg-primary text-white px-5 text-sm font-semibold shadow-sm">
+                All Stories
+            </button>
+<button class="flex h-10 shrink-0 items-center justify-center rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50">
+                Textiles
+            </button>
+<button class="flex h-10 shrink-0 items-center justify-center rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50">
+                Pottery
+            </button>
+<button class="flex h-10 shrink-0 items-center justify-center rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50">
+                Ceramics
+            </button>
+<button class="flex h-10 shrink-0 items-center justify-center rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50">
+                Woodwork
+            </button>
+</nav>
+<!-- Featured Article (Hero) -->
+<section class="px-5 mb-10">
+<div class="relative group cursor-pointer overflow-hidden rounded-xl shadow-2xl transition-transform duration-500 hover:scale-[1.01]">
+<div class="aspect-[4/5] w-full bg-cover bg-center" data-alt="Close up of artisan hands dyed in deep blue indigo liquid" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDk5xGwB6On2ioZawCYGFOpt2X3bZjZX3Sa7WnXNzOEd0AIWiPm461oBIpNi2JRgNeJIklcWDoZNVuqpNDz93f7ISNXWXtTj_lQuf8kCvOVxPcP_ZMRGuli1M1l8OKZ9WAN2SU2Z6FVKWKwaJ71Udm2JPar6xyCv_Nir8eYUsLXnkN1mUIRDD23trJUe68UE2e-3HwSPXPxjLaDq4AXosBll-GcTx8u16sAxwHNpznNeUHto-zMj9EQf_M_rP7mdvHLgCv5_ZG7Pzg');">
+</div>
+<div class="absolute inset-0 flex flex-col justify-end p-6">
+<div class="mb-2">
+<span class="bg-primary/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded">Featured Story</span>
+</div>
+<h3 class="text-3xl font-bold text-white leading-tight mb-2">The Secret of Oaxacan Indigo</h3>
+<div class="flex items-center gap-3 text-white/80 text-xs font-medium uppercase tracking-wide">
+<span>Textiles</span>
+<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+<span>8 min read</span>
+</div>
+<div class="mt-4 flex items-center justify-between">
+<button class="bg-white text-slate-900 px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg hover:bg-primary hover:text-white transition-colors">
+                            Read Now
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Feed -->
+<section class="px-5 space-y-12">
+<!-- Article 2 -->
+<article class="group">
+<div class="overflow-hidden rounded-xl aspect-video mb-4 shadow-md">
+<img alt="Traditional potter working at a wooden kick wheel" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Artisan hands shaping a clay pot on a rotating wheel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVrJ725J9e69Vm0iL-6lxYnuUb6ubqBt1qntxachj6mzI8WuZn4g9PspdjMmro1jp0wa61tDUGS3Df0uwgm3svHYySN-hstQDFGV8GmbV2gIqM7wp2_WZZ6ZsnaIbmpNxcUhB0p1U6x8Wv69Z-Jc-IBmrGKlBX6_QE-TYWU5H6x2g-Qooxa8ErL-lnHHeTK0IuGC67W1GYZ86bZD3DoGcZBPZGrRcoJz8guO96Tb5R5XOzB6FcSUdn85xbTjrVGbTbi9cFtVWWmdo"/>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-primary font-bold text-[10px] uppercase tracking-widest">Ceramics</span>
+<span class="text-slate-400 text-xs font-medium">• 5 min read</span>
+</div>
+<h4 class="text-2xl font-bold text-slate-900 dark:text-slate-100 leading-snug group-hover:text-primary transition-colors">Generations of Clay: The Legacy of Mateo's Workshop</h4>
+<p class="mt-2 text-slate-500 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">
+                    Deep in the heart of San Marcos Tlapazola, a group of women are keeping the ancient Zapotec tradition of red clay pottery alive.
+                </p>
+<button class="mt-4 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:gap-3 transition-all">
+                    Full Story <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</article>
+<!-- Article 3 -->
+<article class="group">
+<div class="overflow-hidden rounded-xl aspect-video mb-4 shadow-md">
+<img alt="Detailed view of a wooden loom weaving vibrant patterns" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close up detail of colorful thread patterns on a wooden hand loom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfyNLrHT2di_QS4th0M-R9w0NbDkq1QMObk5-X9OGXFIAb_xWdK3v00-V9OJMUDunxB2rGUi7tfbjfyxDV6G68IRymHphARWKX3fCV7Ne5p0Gj5ZRjGw335stNJxnIA6dx4jlwxhOFChBT6DASFSIfG0ZLUk5KI7iPEYixl6tDH_cEQJrKze6aqxVddxqJrdT-eYM-9sTofofI6aLACnr2pZwwX96SKlocvOSX-oWrN1SD7eTMyvWrIhQHxIYqTXx5BdRVbIZ811o"/>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-primary font-bold text-[10px] uppercase tracking-widest">Craftsmanship</span>
+<span class="text-slate-400 text-xs font-medium">• 6 min read</span>
+</div>
+<h4 class="text-2xl font-bold text-slate-900 dark:text-slate-100 leading-snug group-hover:text-primary transition-colors">The Weaver's Rhythm: Mathematical Beauty in Silk</h4>
+<p class="mt-2 text-slate-500 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">
+                    Discover how the sound of the loom provides a meditative soundtrack to the lives of silk weavers in Northern Thailand.
+                </p>
+<button class="mt-4 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:gap-3 transition-all">
+                    Full Story <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</article>
+</section>
+<!-- End of Feed Marker -->
+<section class="mt-16 mb-8 text-center px-5">
+<div class="w-12 h-1 bg-primary/20 mx-auto rounded-full mb-6"></div>
+<p class="text-slate-400 dark:text-slate-500 text-xs uppercase tracking-widest font-bold">You've reached the horizon</p>
+<button class="mt-6 w-full py-4 border-2 border-slate-200 dark:border-slate-800 rounded-xl text-sm font-bold text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                Load More Stories
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 pb-safe">
+<div class="flex max-w-md mx-auto h-16 items-center justify-around px-4">
+<a class="flex flex-col items-center gap-0.5 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">auto_stories</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Journal</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Shop</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Artisans</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">person_outline</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Profile</span>
+</a>
+</div>
+</footer>
+</body></html>

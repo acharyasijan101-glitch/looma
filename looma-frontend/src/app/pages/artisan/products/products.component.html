@@ -1,0 +1,187 @@
+<div class="min-h-screen bg-background-light dark:bg-background-dark">
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="p-6 lg:p-8">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">Product Inventory</h1>
+          <p class="text-slate-600 dark:text-slate-400">Manage your product catalog and stock levels</p>
+        </div>
+        <button (click)="createNewProduct()" class="bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined">add</span>
+          Add New Product
+        </button>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- Search -->
+          <div class="md:col-span-2">
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+              <input 
+                [(ngModel)]="searchQuery"
+                (input)="onSearch()"
+                type="text" 
+                placeholder="Search products..." 
+                class="w-full pl-10 pr-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-slate-800">
+            </div>
+          </div>
+
+          <!-- Category Filter -->
+          <div>
+            <select 
+              [(ngModel)]="selectedCategory"
+              (change)="onCategoryChange()"
+              class="w-full px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-slate-800">
+              <option value="">All Categories</option>
+              <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+            </select>
+          </div>
+
+          <!-- Stock Status Filter -->
+          <div>
+            <select 
+              [(ngModel)]="selectedStockStatus"
+              (change)="onStockStatusChange()"
+              class="w-full px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-slate-800">
+              <option value="">All Stock Levels</option>
+              <option *ngFor="let status of stockStatuses" [value]="status.value">{{status.label}}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filters -->
+        <div *ngIf="searchQuery || selectedCategory || selectedStockStatus" class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <span class="text-sm text-slate-600 dark:text-slate-400">Active filters:</span>
+          <button (click)="clearFilters()" class="text-sm text-primary hover:underline font-medium">Clear all</button>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-12 text-center">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+        <p class="text-slate-600 dark:text-slate-400">Loading products...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="!loading && error" class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
+        <span class="material-symbols-outlined text-red-500 text-5xl mb-4">error</span>
+        <p class="text-red-600 dark:text-red-400 font-medium">{{error}}</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && !error && filteredProducts.length === 0 && products.length === 0" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-12 text-center">
+        <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-6xl mb-4">inventory_2</span>
+        <h2 class="text-xl font-bold mb-2">No products yet</h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-6">Start building your catalog by adding your first product</p>
+        <button (click)="createNewProduct()" class="bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
+          <span class="material-symbols-outlined">add</span>
+          Create Your First Product
+        </button>
+      </div>
+
+      <!-- No Results State -->
+      <div *ngIf="!loading && !error && filteredProducts.length === 0 && products.length > 0" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-12 text-center">
+        <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-6xl mb-4">search_off</span>
+        <h2 class="text-xl font-bold mb-2">No products found</h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-6">Try adjusting your filters or search query</p>
+        <button (click)="clearFilters()" class="text-primary font-bold hover:underline">Clear filters</button>
+      </div>
+
+      <!-- Products Table -->
+      <div *ngIf="!loading && !error && filteredProducts.length > 0" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Product</th>
+                <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Category</th>
+                <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Price</th>
+                <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Stock</th>
+                <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Status</th>
+                <th class="px-6 py-4 text-right text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr *ngFor="let product of getPaginatedProducts()" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-slate-200 dark:bg-slate-700 flex-shrink-0 overflow-hidden">
+                      <img *ngIf="product.images && product.images.length > 0" [src]="product.images[0].imageUrl" [alt]="product.name" class="w-full h-full object-cover">
+                      <span *ngIf="!product.images || product.images.length === 0" class="material-symbols-outlined text-slate-400 flex items-center justify-center w-full h-full">image</span>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-bold text-slate-900 dark:text-slate-100 truncate">{{product.name}}</p>
+                      <p class="text-sm text-slate-500 dark:text-slate-400 truncate">{{product.region}}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="text-sm text-slate-600 dark:text-slate-400">{{product.category}}</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="font-bold text-slate-900 dark:text-slate-100">\${{product.price.toFixed(2)}}</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="text-sm text-slate-600 dark:text-slate-400">{{product.stockQuantity}} units</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="stock-badge" [ngClass]="getStockClass(product)">
+                    {{getStockLabel(product)}}
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button (click)="editProduct(product)" class="p-2 text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit">
+                      <span class="material-symbols-outlined text-xl">edit</span>
+                    </button>
+                    <button (click)="deleteProduct(product)" class="p-2 text-slate-600 dark:text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors" title="Delete">
+                      <span class="material-symbols-outlined text-xl">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div class="text-sm text-slate-600 dark:text-slate-400">
+            Showing {{(currentPage - 1) * itemsPerPage + 1}} to {{Math.min(currentPage * itemsPerPage, filteredProducts.length)}} of {{filteredProducts.length}} products
+          </div>
+          <div class="flex items-center gap-2">
+            <button 
+              (click)="goToPage(currentPage - 1)"
+              [disabled]="currentPage === 1"
+              class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+              <span class="material-symbols-outlined text-xl">chevron_left</span>
+            </button>
+            
+            <div class="flex items-center gap-1">
+              <button 
+                *ngFor="let page of [].constructor(totalPages); let i = index"
+                (click)="goToPage(i + 1)"
+                [class.bg-primary]="currentPage === i + 1"
+                [class.text-white]="currentPage === i + 1"
+                [class.border-primary]="currentPage === i + 1"
+                class="px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
+                {{i + 1}}
+              </button>
+            </div>
+
+            <button 
+              (click)="goToPage(currentPage + 1)"
+              [disabled]="currentPage === totalPages"
+              class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+              <span class="material-symbols-outlined text-xl">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
